@@ -651,6 +651,17 @@
           "sha256": "5a5bc298116714b98f0055a5c360021a4f04d09fcda789c69d688f5391ae3fa8"
         }
       ]
+    },
+    {
+      "source_commit": "9c596914c35b9ff0d29a5d7c7dac8bb60d794a2c",
+      "scope": "Publish the generated CASE-0016 offline CHAMBER ascent limits and next action; local handoff only. Raw research and session data excluded.",
+      "files": [
+        {
+          "path": "docs/research/case-0016/index.html",
+          "bytes": 10693,
+          "sha256": "e5de1bfe5516b53a113b368ff85a1c3798678369b68b07b21169a6fb1542eb80"
+        }
+      ]
     }
   ]
 }
