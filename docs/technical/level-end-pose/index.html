@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual curiosity in Tomb Raider I–III Remastered explained by a roll-to-fall transition and bone-matrix interpolation.">
+  <title>Distorted level-end roll pose · Tomb Raider Glitch Lab</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    #content figure { margin: 24px 0; }
+    #content figure img { display: block; max-width: 100%; height: auto; }
+    #content figcaption { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="../../index.html">TOMB RAIDER <span>GLITCH LAB</span></a>
+    <nav aria-label="Main navigation"><a href="../../research/index.html">All cases</a> · <a href="../index.html">Technical</a></nav>
+  </header>
+  <main id="content" class="wrap research-page">
+    <h1>Distorted level-end roll pose</h1>
+    <p>A visual curiosity in Tomb Raider I–III Remastered. A precisely timed roll over a step at the exit can briefly display an unusual intermediate pose. The observed effect is limited to Lara’s appearance at the end of the level.</p>
+
+    <h2>What happens at the exit</h2>
+    <p>At all three exits where the distortion appeared, the floor drops one click, or 256 game units, and the finish trigger starts on the lower side. If Lara crosses the edge on the simulation update when the roll turns her 180°, she loses ground contact after the turn. The game switches her directly from the inverted roll to the first backward-fall pose and sets the level-complete flag in that same update.</p>
+    <p>Caves provides a comparison. In the recorded run its floor was level at the trigger, Lara turned three simulation updates earlier, and the last gameplay images still showed her in the roll. Obelisk of Khamoon showed the distortion before going straight to the statistics, which establishes that the effect can occur without a cutscene.</p>
+
+    <h2>Why the model deforms</h2>
+    <p>In Opera House, the two sampled bone-matrix buffers held the last inverted roll pose and the first backward-fall pose. The HD renderer interpolates all twelve entries of each 3×4 transform using one factor for all 15 bones. The rotation blocks are blended directly, without re-normalization. When the poses are far apart, some matrix directions can partially cancel, so the intermediate transform can scale and shear the mesh. The joint positions also move between poses, which can make parts of the model overlap.</p>
+    <p>At the captured factor 153/256 in Opera House, the torso’s blended linear transform had about 5% of either endpoint’s volume scale. That value comes from the determinant of the 3×3 linear block. The apparent mass in the image also depends on how the overlapping meshes project onto the screen.</p>
+
+    <h2>Observed examples</h2>
+    <p>Each example was reproduced on Steam build 25209630 in HD mode. The bridge set the starting position before a bounded roll through the game’s input system. The control scheme was not independently recorded. The bone buffers were individually traced in TR2. TR1 and TR3 supplied matching simulation transitions and visible distortions from direct renderer captures.</p>
+
+    <figure>
+      <img src="media/obelisk.png" width="880" height="440" alt="Two Obelisk of Khamoon gameplay captures showing the compressed pose and the nearly upright backward-fall pose.">
+      <figcaption>TR1, <a href="../../research/case-0018/index.html">CASE-0018 — Obelisk of Khamoon</a>. Two renders from one simulation update, before the level statistics.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/opera-house.png" width="600" height="460" alt="Lara’s turquoise top overlaps her face just inside the Opera House airplane doorway.">
+      <figcaption>TR2, <a href="../../research/case-0017/index.html">CASE-0017 — Opera House</a>. The same visible deformation was also captured externally with Windows Graphics Capture.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/crash-site.png" width="840" height="280" alt="Three Crash Site captures showing an inverted roll, a compressed intermediate pose, and the nearly complete backward-fall pose.">
+      <figcaption>TR3, <a href="../../research/case-0019/index.html">CASE-0019 — Crash Site</a>. Three renders from one simulation update.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

@@ -662,6 +662,57 @@
           "sha256": "e5de1bfe5516b53a113b368ff85a1c3798678369b68b07b21169a6fb1542eb80"
         }
       ]
+    },
+    {
+      "source_commit": "66c0ef058edf800271db96d4f5eab5a7104c0835",
+      "scope": "Add the level-end roll pose visual-curiosity report and generated CASE-0017 through CASE-0019 pages. Includes reviewed stills and excludes raw runtime recordings.",
+      "files": [
+        {
+          "path": "docs/index.html",
+          "bytes": 29006,
+          "sha256": "e9d13c119a3aaec58f8fe72d820a0f8a221e19946993887051c0417454d6a953"
+        },
+        {
+          "path": "docs/research/case-0017/index.html",
+          "bytes": 2221,
+          "sha256": "e2ce66c0645cca33aac3f7570482edadff22a3fc6676e39a0cb7bc4700e31c4e"
+        },
+        {
+          "path": "docs/research/case-0018/index.html",
+          "bytes": 2375,
+          "sha256": "6032bb7516658f0d7e69df7027738ede47ca456ed4c727d10a733b8452f7149f"
+        },
+        {
+          "path": "docs/research/case-0019/index.html",
+          "bytes": 2343,
+          "sha256": "4e27c9e3d6d123e6a9f7d055f0a0251277de4f89ca077a1b93c4d4e14b40f420"
+        },
+        {
+          "path": "docs/research/index.html",
+          "bytes": 7558,
+          "sha256": "62ab4ebf66899910710e578157afb16ab2b2aa2426223670d7097ec71105eba2"
+        },
+        {
+          "path": "docs/technical/level-end-pose/index.html",
+          "bytes": 4539,
+          "sha256": "0b7a9d73966c4097a4f02f7ace858f10e54ff67bb2fc96eb0eebeabf71d51056"
+        },
+        {
+          "path": "docs/technical/level-end-pose/media/crash-site.png",
+          "bytes": 528943,
+          "sha256": "4aab9d5825db10f7fda7e9f0150640cfce0892f287dc707892546d47f19d1f5f"
+        },
+        {
+          "path": "docs/technical/level-end-pose/media/obelisk.png",
+          "bytes": 672830,
+          "sha256": "da3ca5ca96b311f9d16b6c1376c623908c26398276ff34196b671d36a28035a8"
+        },
+        {
+          "path": "docs/technical/level-end-pose/media/opera-house.png",
+          "bytes": 304353,
+          "sha256": "5f047d2bd2b1067c79a4b8499d057b574f302c7adf99f58a0e04fa3a814fbf27"
+        }
+      ]
     }
   ]
 }
