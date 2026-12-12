@@ -713,6 +713,37 @@
           "sha256": "5f047d2bd2b1067c79a4b8499d057b574f302c7adf99f58a0e04fa3a814fbf27"
         }
       ]
+    },
+    {
+      "source_commit": "28ba46ef7c8e28fbadf523823c0f2a8ab2effb39",
+      "scope": "Add CASE-0020 and the HD SNOW continuity note with one reviewed still.",
+      "files": [
+        {
+          "path": "docs/index.html",
+          "bytes": 30039,
+          "sha256": "dd3bab39a37e7dddc56516560c3c0efdaaa94588ef1630c92cd1650eae607083"
+        },
+        {
+          "path": "docs/research/case-0020/index.html",
+          "bytes": 1952,
+          "sha256": "c38cb399557e8f54248cecb6b93f1deeb0b106427c4ceb82900fa901a51fc3b9"
+        },
+        {
+          "path": "docs/research/index.html",
+          "bytes": 7909,
+          "sha256": "2ef6a7d04b96be492b74a28ec1ed04028ab50cce80fdbd7b1c791b305145c170"
+        },
+        {
+          "path": "docs/technical/snow-continuity/index.html",
+          "bytes": 1941,
+          "sha256": "fdb43a2db362d818f387c283a35934bc0e41328daf913c8820fc982d48954bcf"
+        },
+        {
+          "path": "docs/technical/snow-continuity/media/snow-1014.jpg",
+          "bytes": 47715,
+          "sha256": "7392888a3a918c48ee439cf975d002f59d3c240024ac1413cc4182ed3679a96c"
+        }
+      ]
     }
   ]
 }
