@@ -1,0 +1,8 @@
+SHA-256  76e3532affbd18dfda09186b7b3eda59aa4735a86494f6160849b6a815b2b77c  EnemySpeed-0.1.0-beta-win64.zip
+SHA-1  2c523db6108aef0224bb56c5728ccf386839e124  EnemySpeed-0.1.0-beta-win64.zip
+SHA-256  c488f4e0c7c63f5062f70b5c9f0b77dd20ea388d81a5dc0c208903fa2c7544e9  EnemySpeed-0.1.0-beta-source.zip
+SHA-1  79c4168da02583e4dab98a9f78b7d4adc8c8d360  EnemySpeed-0.1.0-beta-source.zip
+SHA-256  9a801ca93877cd71acee6da318c7dfd2aadb0eef66ffdc2eb1be56ed106fbc0c  EnemySpeed.exe
+SHA-1  a9696eadad53c67c949dd809cebe11e87ae0a012  EnemySpeed.exe
+SHA-256  fec4acb63ca70f37ce2c4263dc8372660b0c027350e735928187f004c76a6330  EnemySpeed.dll
+SHA-1  ed104e287352090d540d43ca18cb62b1046972f0  EnemySpeed.dll

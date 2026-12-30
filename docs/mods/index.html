@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Optional gameplay changes for Tomb Raider Remastered. Each release lists the exact game build, source files and checksums."><title>Mods · Tomb Raider Glitch Lab</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="wrap"><a class="brand" href="../index.html">TOMB RAIDER <span>GLITCH LAB</span></a><nav aria-label="Main navigation"><a href="../index.html">Home</a> · <a href="../research/index.html">All cases</a> · <a href="../glitches/index.html">Glitches</a> · <a href="../games/index.html">Games</a> · <a href="../technical/index.html">Technical</a> · <a href="./index.html">Mods</a></nav></header>
+<main id="content" class="wrap"><section class="compact-hero"><p class="eyebrow">Remastered · Reproduce & understand</p><h1>Mods</h1><p class="lead">Optional gameplay changes for Tomb Raider Remastered. Each release lists the exact game build, source files and checksums.</p></section>
+<section id="enemy-speed">
+  <p class="eyebrow">Tomb Raider I Remastered · 0.1.0 beta</p>
+  <h2>Enemy Speed</h2>
+  <p>Slow enemies down for practice or speed them up for a tougher fight.
+  Change the pace in 0.1× steps while you play. Lara and traps keep their ordinary timing.</p>
+  <p><strong>Windows x64 · Steam build 25209630 only · Unsigned</strong></p>
+  <p class="note">The native launcher has passed offline tests with simulated game data.
+  In-game testing is pending. Use a separate save slot.</p>
+  <div class="ingredients">
+    <article><h3>Play on Windows</h3>
+      <p>Portable launcher, companion DLL and instructions. No installer or extra runtime.</p>
+      <a class="button" download href="enemy-speed/EnemySpeed-0.1.0-beta-win64.zip">Download ZIP · 180 KiB</a>
+    </article>
+    <article><h3>Inspect the code</h3>
+      <p>Read the C++ files and build script here, or download them to build your own copy.</p>
+      <p><a href="enemy-speed/index.html">Browse source →</a></p>
+      <a download href="enemy-speed/EnemySpeed-0.1.0-beta-source.zip">Source ZIP · 16 KiB</a>
+    </article>
+  </div>
+  <p><a href="#checks">Check your download</a> · <a href="enemy-speed/checksums.txt">All checksums as text</a></p>
+</section>
+<section>
+  <h2>Playing with Enemy Speed</h2>
+  <ol class="controls">
+    <li>Extract the ZIP to a writable folder outside the game. Keep both files together.</li>
+    <li>Open <code>EnemySpeed.exe</code>. Choose <strong>Launch on Steam</strong> or use your running game.
+    Select Tomb Raider I, load a level with enemies and wait for <strong>Active</strong>.</li>
+    <li>Focus the game and tap <kbd>+</kbd> or <kbd>−</kbd>. Hold to repeat. The in-game display shows the new speed briefly.</li>
+  </ol>
+  <p>Try 0.0× to freeze active enemies, 1.0× for normal play or 1.5× for a faster fight.
+  Contact and existing projectiles can still cause damage. Combat checks and a time limit
+  on extra steps can reduce the effective speed at high settings.</p>
+  <p>Keep the launcher open. It remembers your choice across loads and restarts.
+  Choose <strong>Disable mod</strong> or close the launcher to return to normal speed.
+  Exit the game before deleting the folder.</p>
+  <details><summary>What runs on my PC?</summary>
+  <p>The launcher checks the game build and its companion DLL. It uses a temporary Windows
+  hook on the TR1 window thread to load the DLL. The DLL changes selected game callbacks
+  in memory and draws the optional display. No game files are modified. If the launcher stops
+  responding, the one-second heartbeat expires. The DLL restores its callbacks on the next
+  game frame and stays loaded until the game exits.</p></details>
+</section>
+<section id="checks">
+  <h2>Check your download</h2>
+  <p>The EXE and DLL have no publisher signature. Compare SHA-256 with a copy of the
+  digest you trust. A match checks file contents. Anyone able to replace both the download and
+  this page could also replace these values. SHA-1 is included for compatibility only.</p>
+  <p>In the download folder, run this <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">PowerShell command</a>.
+  If the result differs, do not run the files.</p>
+  <pre><code>Get-FileHash .\EnemySpeed-0.1.0-beta-win64.zip -Algorithm SHA256</code></pre>
+  <h3 style="overflow-wrap:anywhere">EnemySpeed-0.1.0-beta-win64.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">76e3532affbd18dfda09186b7b3eda59aa4735a86494f6160849b6a815b2b77c</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">2c523db6108aef0224bb56c5728ccf386839e124</code></div><h3 style="overflow-wrap:anywhere">EnemySpeed-0.1.0-beta-source.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">c488f4e0c7c63f5062f70b5c9f0b77dd20ea388d81a5dc0c208903fa2c7544e9</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">79c4168da02583e4dab98a9f78b7d4adc8c8d360</code></div><h3 style="overflow-wrap:anywhere">EnemySpeed.exe</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">9a801ca93877cd71acee6da318c7dfd2aadb0eef66ffdc2eb1be56ed106fbc0c</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">a9696eadad53c67c949dd809cebe11e87ae0a012</code></div><h3 style="overflow-wrap:anywhere">EnemySpeed.dll</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">fec4acb63ca70f37ce2c4263dc8372660b0c027350e735928187f004c76a6330</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">ed104e287352090d540d43ca18cb62b1046972f0</code></div>
+</section></main>
+<footer class="wrap"><span>Tomb Raider Glitch Lab · 2026</span><span>Each guide distinguishes verified results from pending work.</span></footer></body></html>

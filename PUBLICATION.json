@@ -744,6 +744,42 @@
           "sha256": "7392888a3a918c48ee439cf975d002f59d3c240024ac1413cc4182ed3679a96c"
         }
       ]
+    },
+    {
+      "source_commit": "d1579074cd6e3a09499ce12cbcac1aad7e8b91d2",
+      "scope": "Add Mods with Enemy Speed 0.1.0 beta, Windows and source archives, source viewer and SHA-256/SHA-1 checksums.",
+      "files": [
+        {
+          "path": "docs/index.html",
+          "bytes": 30259,
+          "sha256": "1962cd58894bbc6c8b8abc7afd60c6b822bd157773932bbc24b90adfde7e2f41"
+        },
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.0-beta-source.zip",
+          "bytes": 15882,
+          "sha256": "c488f4e0c7c63f5062f70b5c9f0b77dd20ea388d81a5dc0c208903fa2c7544e9"
+        },
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.0-beta-win64.zip",
+          "bytes": 184791,
+          "sha256": "76e3532affbd18dfda09186b7b3eda59aa4735a86494f6160849b6a815b2b77c"
+        },
+        {
+          "path": "docs/mods/enemy-speed/checksums.txt",
+          "bytes": 686,
+          "sha256": "06c81c3b476e90f40fd814da7ddf78e7e890432c0ab4e1c5e421cd9873f471f6"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 41961,
+          "sha256": "d9e776d4480f463c28fcc60ce70bbc7eada34be4815d4e1813332d0ef70a4caa"
+        },
+        {
+          "path": "docs/mods/index.html",
+          "bytes": 5969,
+          "sha256": "0d0a6dc509754977da15d52c7d5ed13103391768882d820b82bb18fd97554285"
+        }
+      ]
     }
   ]
 }

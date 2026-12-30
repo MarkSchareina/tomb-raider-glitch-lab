@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Version 0.1.0 beta · Tomb Raider I Remastered · C++20"><title>Enemy Speed source · Tomb Raider Glitch Lab</title><link rel="stylesheet" href="../../assets/site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header class="wrap"><a class="brand" href="../../index.html">TOMB RAIDER <span>GLITCH LAB</span></a><nav aria-label="Main navigation"><a href="../../index.html">Home</a> · <a href="../../research/index.html">All cases</a> · <a href="../../glitches/index.html">Glitches</a> · <a href="../../games/index.html">Games</a> · <a href="../../technical/index.html">Technical</a> · <a href="../index.html">Mods</a></nav></header>
+<main id="content" class="wrap"><section class="compact-hero"><p class="eyebrow">Remastered · Reproduce & understand</p><h1>Enemy Speed source</h1><p class="lead">Version 0.1.0 beta · Tomb Raider I Remastered · C++20</p></section><p><a href="../index.html">← Mods and checksums</a> · <a download href="EnemySpeed-0.1.0-beta-source.zip">Download source ZIP</a></p><p>These files come directly from the source archive. To build on Windows, extract the ZIP, install the Visual Studio x64 C++ tools and Windows SDK, then run <code>build.cmd</code>. The build runs offline checks automatically.</p><section><h2>Files</h2><details open><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.0 beta
+Windows 10 (1607+) or 11, x64   |   Steam build 25209630 only
+
+Unofficial, unsigned single-player mod. The native port has been checked
+offline with simulated game data. Live gameplay, the HUD and reloading
+still need testing. Use a separate save slot.
+
+GET STARTED
+1. Compare the ZIP&#x27;s SHA-256 with a digest you trust before opening it.
+2. Extract everything into a writable folder outside the game directory.
+   Keep EnemySpeed.exe and EnemySpeed.dll together. No installation,
+   administrator rights, bridge, Python, Frida or extra runtime required.
+3. Run EnemySpeed.exe. Use Launch on Steam or open the game yourself.
+   Select Tomb Raider I and load a level with enemies. Wait for Active.
+4. Keep the launcher running. With the game focused, use + or - on the
+   keyboard or numpad. Hold for half a second to repeat every 0.3 seconds.
+   Release both keys after switching windows or loading a level.
+
+The default is 1.0x. Each step changes the requested rate by 0.1x.
+0.0x stops active, living enemies. 0.1x is slow motion, 1.5x gives three
+steps in two ordinary updates and 3.0x requests three per update.
+Lara, traps, collisions, existing projectiles, activation and death keep
+running. Contact can still hurt Lara. Five milliseconds of extra work per
+actor and checks for combat or state changes limit the effective rate.
+High values can slow the game or cause unexpected behavior.
+
+The English HUD appears for 1.8 seconds on changes. Use In-game display
+to toggle it. The launcher remembers the setting in EnemySpeed.ini beside
+the EXE. Remove the INI while the launcher is closed to reset to defaults.
+There is no session timer. The launcher renews a one-second heartbeat.
+On a detected load the mod waits for valid game data and keeps the speed.
+
+STOP OR REMOVE
+Choose Disable mod or close the launcher. Ordinary updates resume and
+the mod removes its own callbacks on the next game frame. A paused game
+may need to resume. The DLL remains mapped until the game exits so pending
+calls can finish. Close both programs before replacing or deleting the
+folder. Game progress and saved changes are not undone.
+
+TROUBLESHOOTING
+Use the original supported Steam files. Other builds, TR2 and TR3 are
+unsupported. Avoid other mods or tools that change the same callbacks.
+If a connection fails, enter a playable level and use Retry. If necessary
+restart both programs. Do not disable Windows security checks.
+
+TECHNICAL NOTES
+The launcher validates the paired DLL and both game files by SHA-256.
+It uses a temporary Windows window-thread hook for the validated TR1
+window. The DLL checks the loaded modules and swaps the presentation
+callback and selected enemy controller pointers in memory. It does not
+patch executable instructions or write game files. A shared memory view
+holds settings, status and heartbeat for this process and creation time.
+No game files, account data or telemetry are sent by the mod.
+
+BUILD FROM THE SOURCE ZIP
+Use Visual Studio C++ x64 build tools with a Windows SDK and Windows
+PowerShell. Run build.cmd in the extracted source folder. The output is
+in build. An optional first argument specifies another output directory.
+The release uses MSVC 14.52.37025, C++20, /MT and /Brepro. Different tools
+can change the output hashes. The build embeds the DLL digest in the EXE.
+It also starts EnemySpeed.exe --self-test, which runs offline and exits
+with code 0 on success. A missing or mismatched DLL returns code 3.
+Only use source and binaries from a source you trust. Checksums alone
+cannot identify the publisher.
+</code></pre></details><details><summary>LICENSES.txt</summary><pre><code>Enemy Speed 0.1.0 beta
+Unofficial community project from Tomb Raider Glitch Lab.
+https://MarkSchareina.github.io/tomb-raider-glitch-lab/
+
+The download contains original mod code and no game files. The game,
+game names and trademarks belong to their respective owners. This project
+is independent of the game&#x27;s developers and publishers.
+
+The Windows binaries use the statically linked Microsoft Visual C++
+runtime and Windows system libraries. No separate third-party packages
+are bundled. Source is provided for inspection and local builds. No
+open-source license is specified for this release.
+</code></pre></details><details><summary>launcher.cpp</summary><pre><code>#include &quot;common.h&quot;
+#include &quot;dll_digest.h&quot;
+#include &lt;shellapi.h&gt;
+
+namespace {
+HMODULE plugin;
+HWND window, toggle, steam, hud;
+HANDLE process;
+HANDLE mapping;
+HWND target;
+Session* settings;
+HHOOK notice;
+Keys keys;
+wstring status, ini;
+bool enabled = true, failed, overlay = true;
+LONG speed = 10;
+ULONGLONG started, retry;
+int dpi;
+HFONT body, heading, digits, small;
+int px(int n) { return MulDiv(n,dpi,96); }
+void refresh() { InvalidateRect(window,nullptr,FALSE); }
+void message(const wchar_t* text) {
+    if (status != text) { status = text; refresh(); }
+}
+void disconnect() {
+    if (settings) InterlockedExchange(&amp;settings-&gt;enabled,0);
+    if (notice) UnhookWindowsHookEx(notice);
+    notice = nullptr;
+    release(settings,mapping);
+    if (process) CloseHandle(process);
+    settings = nullptr;
+    process = nullptr;
+    target = nullptr;
+    keys = {};
+}
+void error(const wchar_t* text) {
+    disconnect();
+    failed = true;
+    SetWindowTextW(toggle,L&quot;Retry&quot;);
+    message(text);
+}
+bool down(int key) { return (GetAsyncKeyState(key) &amp; 0x8000) != 0; }
+void updateSpeed(int delta) {
+    LONG value = std::clamp(speed+delta,0L,maxRate);
+    if (value == speed) return;
+    speed = value;
+    if (settings) InterlockedExchange(&amp;settings-&gt;speed,speed);
+    refresh();
+}
+void connect(HWND gameWindow) {
+    DWORD pid = 0;
+    DWORD thread = GetWindowThreadProcessId(gameWindow,&amp;pid);
+    if (!thread || !pid) return;
+    process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION|SYNCHRONIZE,FALSE,pid);
+    wchar_t file[32768];
+    DWORD size = ARRAYSIZE(file);
+    if (!process || !QueryFullProcessImageNameW(process,0,file,&amp;size))
+        return error(L&quot;Cannot read game identity. Check permissions.&quot;);
+    if (!supported(file)) return error(L&quot;Unsupported game. Requires Steam 25209630.&quot;);
+    settings = session(process,true,mapping);
+    if (!settings || current(settings)) return error(L&quot;Session unavailable. Close other launchers.&quot;);
+    target = gameWindow;
+    started = GetTickCount64();
+    InterlockedExchange(&amp;settings-&gt;owner,LONG(GetCurrentProcessId()));
+    InterlockedExchange(&amp;settings-&gt;state,Starting);
+    InterlockedExchange(&amp;settings-&gt;speed,speed);
+    InterlockedExchange(&amp;settings-&gt;hud,overlay);
+    InterlockedExchange64(&amp;settings-&gt;beat,started);
+    InterlockedExchange(&amp;settings-&gt;enabled,1);
+    auto proc = reinterpret_cast&lt;HOOKPROC&gt;(uintptr_t(GetProcAddress(plugin,&quot;GameNotice&quot;)));
+    if (proc &amp;&amp; GetWindowThreadProcessId(target,nullptr)==thread &amp;&amp;
+        WaitForSingleObject(process,0)==WAIT_TIMEOUT)
+        notice = SetWindowsHookExW(WH_CALLWNDPROC,proc,plugin,thread);
+    if (!notice) return error(L&quot;Could not connect. Restart the game and retry.&quot;);
+    message(L&quot;Checking TR1 and waiting for a frame...&quot;);
+}
+void poll() {
+    if (!enabled || failed) return;
+    auto now = GetTickCount64();
+    if (!process) {
+        if (now &lt; retry) return;
+        retry = now+750;
+        HWND gameWindow = FindWindowW(nullptr,L&quot;Tomb Raider I&quot;);
+        if (!gameWindow) return message(L&quot;Waiting for Tomb Raider I...&quot;);
+        connect(gameWindow);
+        return;
+    }
+    DWORD pid = 0;
+    GetWindowThreadProcessId(target,&amp;pid);
+    if (WaitForSingleObject(process,0)!=WAIT_TIMEOUT || pid!=GetProcessId(process)) {
+        disconnect();
+        return message(L&quot;Waiting for Tomb Raider I...&quot;);
+    }
+    if (!current(settings)) return error(L&quot;Heartbeat expired. Retry to reconnect.&quot;);
+    InterlockedExchange64(&amp;settings-&gt;beat,now);
+    LONG state = read(settings-&gt;state);
+    if (state==Starting) {
+        if (now-started&gt;15000) return error(L&quot;No DLL response. Restart both and retry.&quot;);
+        // WM_NULL is a no-op. No game input is sent or synthesized.
+        if ((now-started)%500 &lt; 40)
+            SendMessageTimeoutW(target,WM_NULL,0,0,SMTO_ABORTIFHUNG|SMTO_BLOCK,60,nullptr);
+        return;
+    }
+    if (notice) { UnhookWindowsHookEx(notice); notice = nullptr; }
+    if (state==AwaitFrame) return message(L&quot;DLL connected   /   Waiting for a TR1 frame&quot;);
+    if (state==Conflict) return error(L&quot;Game mismatch. Check build and other mods.&quot;);
+    if (state==Restored) return error(L&quot;Session ended. Retry to reconnect.&quot;);
+    message(state==Playing ? L&quot;Active   /   + and − in game&quot; : L&quot;Connected   /   Load a level with enemies&quot;);
+    DWORD foregroundPid = 0;
+    GetWindowThreadProcessId(GetForegroundWindow(),&amp;foregroundPid);
+    bool focus = state==Playing &amp;&amp; foregroundPid==pid;
+    int delta = keys.poll(focus,focus &amp;&amp; (down(VK_OEM_PLUS)||down(VK_ADD)),
+                          focus &amp;&amp; (down(VK_OEM_MINUS)||down(VK_SUBTRACT)),now);
+    if (delta) updateSpeed(delta);
+}
+void save() {
+    static LONG saved = -1;
+    static int oldHud = -1;
+    if (saved==speed &amp;&amp; oldHud==int(overlay)) return;
+    bool ok = WritePrivateProfileStringW(L&quot;Settings&quot;,L&quot;Tenths&quot;,std::to_wstring(speed).c_str(),ini.c_str())
+        &amp;&amp; WritePrivateProfileStringW(L&quot;Settings&quot;,L&quot;HUD&quot;,overlay ? L&quot;1&quot;:L&quot;0&quot;,ini.c_str());
+    saved = speed;
+    oldHud = overlay;
+    SetWindowTextW(window,ok ? L&quot;Enemy Speed  ·  TR1 Remastered&quot; : L&quot;Enemy Speed  ·  Settings not saved&quot;);
+}
+
+constexpr COLORREF bg=RGB(13,24,32), panel=RGB(23,40,49), mint=RGB(99,225,199),
+                   gold=RGB(255,191,98), white=RGB(242,246,244), soft=RGB(171,194,201);
+enum { Less=101, More, Hud, Steam, Toggle };
+HFONT font(int size, int weight) {
+    return CreateFontW(-px(size),0,0,0,weight,FALSE,FALSE,FALSE,DEFAULT_CHARSET,0,0,
+                       CLEARTYPE_QUALITY,0,L&quot;Segoe UI&quot;);
+}
+RECT box(int x,int y,int w,int h) { return {px(x),px(y),px(x+w),px(y+h)}; }
+void fill(HDC dc, RECT r, COLORREF color) {
+    SetDCBrushColor(dc,color);
+    FillRect(dc,&amp;r,static_cast&lt;HBRUSH&gt;(GetStockObject(DC_BRUSH)));
+}
+void label(HDC dc, RECT r, HFONT f, COLORREF color, const wchar_t* text, UINT align=DT_LEFT) {
+    auto before = SelectObject(dc,f);
+    SetBkMode(dc,TRANSPARENT);
+    SetTextColor(dc,color);
+    DrawTextW(dc,text,-1,&amp;r,align|DT_VCENTER|DT_SINGLELINE|DT_NOPREFIX);
+    SelectObject(dc,before);
+}
+void paint(HDC dc) {
+    fill(dc,box(0,0,440,374),bg);
+    label(dc,box(26,15,350,21),small,mint,L&quot;TOMB RAIDER I   /   REMASTERED&quot;);
+    label(dc,box(24,36,320,45),heading,white,L&quot;Enemy Speed&quot;);
+    // A small stepped skyline under a setting sun.
+    SelectObject(dc,GetStockObject(NULL_PEN));
+    SelectObject(dc,GetStockObject(DC_BRUSH));
+    SetDCBrushColor(dc,gold);
+    Ellipse(dc,px(352),px(20),px(398),px(66));
+    for (int i=0;i&lt;6;i++) {
+        fill(dc,box(350-10*i,43+6*i,17+20*i,7),RGB(43,111,113));
+        fill(dc,box(388-8*i,49+5*i,10+16*i,6),RGB(23,65,75));
+    }
+    fill(dc,box(24,92,392,96),panel);
+    wchar_t value[32];
+    swprintf_s(value,L&quot;%ld.%ld×&quot;,speed/10,speed%10);
+    label(dc,box(91,92,258,94),digits,speed ? white : gold,value,DT_CENTER);
+    label(dc,box(24,192,392,33),body,soft,L&quot;Hold + or − for 0.1× steps.  0.0× freezes enemies.&quot;,DT_CENTER);
+    label(dc,box(26,264,394,36),body,failed ? gold : mint,status.c_str());
+}
+HWND button(int id,int x,int y,int w,int h,const wchar_t* title) {
+    return CreateWindowW(L&quot;BUTTON&quot;,title,WS_CHILD|WS_TABSTOP|WS_VISIBLE|BS_OWNERDRAW,
+        px(x),px(y),px(w),px(h),window,HMENU(INT_PTR(id)),GetModuleHandleW(nullptr),nullptr);
+}
+LRESULT CALLBACK events(HWND h,UINT msg,WPARAM w,LPARAM l) {
+    switch (msg) {
+    case WM_TIMER: poll(); save(); return 0;
+    case WM_COMMAND:
+        switch (LOWORD(w)) {
+        case More: updateSpeed(1); break;
+        case Less: updateSpeed(-1); break;
+        case Hud:
+            overlay = !overlay;
+            if (settings) InterlockedExchange(&amp;settings-&gt;hud,overlay);
+            InvalidateRect(hud,nullptr,TRUE);
+            break;
+        case Steam:
+            if (INT_PTR(ShellExecuteW(h,L&quot;open&quot;,L&quot;steam://rungameid/2478970&quot;,nullptr,nullptr,SW_NORMAL))&lt;=32)
+                message(L&quot;Open TR1 manually from your Steam library.&quot;);
+            break;
+        case Toggle:
+            enabled = failed || !enabled;
+            failed = false;
+            if (!enabled) disconnect();
+            SetWindowTextW(toggle,enabled ? L&quot;Disable mod&quot; : L&quot;Enable mod&quot;);
+            message(enabled ? L&quot;Waiting for Tomb Raider I...&quot; : L&quot;Disabled   /   Normal speed&quot;);
+            break;
+        }
+        return 0;
+    case WM_DRAWITEM: {
+        auto&amp; b = *reinterpret_cast&lt;DRAWITEMSTRUCT*&gt;(l);
+        bool main = b.CtlID==Steam;
+        bool step = b.CtlID==Less || b.CtlID==More;
+        auto rect = b.rcItem;
+        wchar_t text[64];
+        GetWindowTextW(b.hwndItem,text,64);
+        fill(b.hDC,rect,(b.itemState &amp; ODS_SELECTED) ? gold : main ? mint : RGB(36,59,68));
+        label(b.hDC,rect,step ? heading : body,main || (b.itemState&amp;ODS_SELECTED) ? bg : white,
+              b.CtlID==Hud ? (overlay ? L&quot;In-game display   ·   ON&quot; : L&quot;In-game display   ·   OFF&quot;) : text,DT_CENTER);
+        if (b.itemState &amp; ODS_FOCUS) { InflateRect(&amp;rect,-3,-3); DrawFocusRect(b.hDC,&amp;rect); }
+        return TRUE;
+    }
+    case WM_PAINT: {
+        PAINTSTRUCT ps;
+        auto dc = BeginPaint(h,&amp;ps);
+        paint(dc);
+        EndPaint(h,&amp;ps);
+        return 0;
+    }
+    case WM_DESTROY:
+        KillTimer(h,1);
+        disconnect();
+        save();
+        PostQuitMessage(0);
+        return 0;
+    }
+    return DefWindowProcW(h,msg,w,l);
+}
+bool testConnection() {
+    HANDLE a = nullptr, b = nullptr;
+    auto first = session(GetCurrentProcess(),true,a);
+    if (!first) return false;
+    InterlockedExchange(&amp;first-&gt;speed,15);
+    auto second = session(GetCurrentProcess(),false,b);
+    if (!second || read(second-&gt;speed)!=15) return false;
+    InterlockedExchange(&amp;second-&gt;state,Playing);
+    bool ok = read(first-&gt;state)==Playing;
+    release(first,a);
+    first = session(GetCurrentProcess(),false,a);
+    ok &amp;= first &amp;&amp; read(first-&gt;speed)==15;
+    release(first,a);
+    release(second,b);
+    return ok;
+}
+bool tests() {
+    auto check = reinterpret_cast&lt;BOOL(*)()&gt;(uintptr_t(GetProcAddress(plugin,&quot;OfflineCheck&quot;)));
+    Session s{100,Starting,10,1,1,1};
+    Keys k;
+    return testConnection() &amp;&amp; check &amp;&amp; check() &amp;&amp; current(&amp;s,1099) &amp;&amp; !current(&amp;s,1100) &amp;&amp; !current(&amp;s,99)
+        &amp;&amp; !k.poll(true,true,false,0) &amp;&amp; !k.poll(true,false,false,1)
+        &amp;&amp; k.poll(true,true,false,2)==1 &amp;&amp; !k.poll(true,true,false,501)
+        &amp;&amp; k.poll(true,true,false,502)==1 &amp;&amp; !k.poll(true,true,false,801)
+        &amp;&amp; k.poll(true,true,false,802)==1 &amp;&amp; !k.poll(false,false,false,803)
+        &amp;&amp; !k.poll(true,false,true,804) &amp;&amp; !k.poll(true,false,false,805)
+        &amp;&amp; k.poll(true,false,true,806)==-1 &amp;&amp; !k.poll(true,true,true,807);
+}
+} // namespace
+
+int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int show) {
+    bool test = !wcscmp(args,L&quot;--self-test&quot;);
+    if (*args &amp;&amp; !test) return 2;
+    auto dll = sibling(pathOf(),L&quot;EnemySpeed.dll&quot;);
+    File paired(dll);
+    if (paired.matches(DLL_HASH))
+        plugin = LoadLibraryExW(dll.c_str(),nullptr,LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR|LOAD_LIBRARY_SEARCH_SYSTEM32);
+    if (!plugin) {
+        if (!test) MessageBoxW(nullptr,L&quot;Missing or mismatched EnemySpeed.dll. Extract both files from the same ZIP.&quot;,
+                               L&quot;Enemy Speed&quot;,MB_ICONERROR);
+        return 3;
+    }
+    if (test) return tests() ? 0 : 4;
+    HANDLE lock = CreateMutexW(nullptr,FALSE,L&quot;Local\\TR1.EnemySpeed.Launcher&quot;);
+    if (!lock || GetLastError()==ERROR_ALREADY_EXISTS) {
+        MessageBoxW(nullptr,L&quot;Only one launcher can run at a time.&quot;,L&quot;Enemy Speed&quot;,MB_ICONINFORMATION);
+        return 5;
+    }
+    SetProcessDPIAware();
+    dpi = GetDpiForSystem();
+    ini = sibling(pathOf(),L&quot;EnemySpeed.ini&quot;);
+    auto saved = GetPrivateProfileIntW(L&quot;Settings&quot;,L&quot;Tenths&quot;,10,ini.c_str());
+    speed = saved &lt;= UINT(maxRate) ? LONG(saved) : 10;
+    overlay = GetPrivateProfileIntW(L&quot;Settings&quot;,L&quot;HUD&quot;,1,ini.c_str())!=0;
+    body=font(15,500); heading=font(32,700); digits=font(46,600); small=font(12,700);
+    WNDCLASSW cls{};
+    cls.hInstance=instance;
+    cls.lpszClassName=L&quot;TR1EnemySpeed&quot;;
+    cls.lpfnWndProc=events;
+    cls.hCursor=LoadCursor(nullptr,IDC_ARROW);
+    if (!RegisterClassW(&amp;cls)) return 6;
+    auto r=box(0,0,440,374);
+    DWORD style=WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX|WS_CLIPCHILDREN;
+    AdjustWindowRect(&amp;r,style,FALSE);
+    window=CreateWindowW(cls.lpszClassName,L&quot;Enemy Speed&quot;,style,CW_USEDEFAULT,CW_USEDEFAULT,
+                         r.right-r.left,r.bottom-r.top,nullptr,nullptr,instance,nullptr);
+    if (!window) return 7;
+    button(Less,40,114,52,52,L&quot;−&quot;);
+    button(More,348,114,52,52,L&quot;+&quot;);
+    hud=button(Hud,24,232,392,32,L&quot;In-game display&quot;);
+    steam=button(Steam,24,304,193,44,L&quot;Launch on Steam&quot;);
+    toggle=button(Toggle,227,304,189,44,L&quot;Disable mod&quot;);
+    save();
+    if (!SetTimer(window,1,20,nullptr)) return 8;
+    ShowWindow(window,show);
+    MSG msg{};
+    while (GetMessageW(&amp;msg,nullptr,0,0)&gt;0) {
+        if (!IsDialogMessageW(window,&amp;msg)) { TranslateMessage(&amp;msg); DispatchMessageW(&amp;msg); }
+    }
+    CloseHandle(lock);
+    return 0;
+}
+</code></pre></details><details><summary>enemy.cpp</summary><pre><code>// TR1 Remastered 25209630 only. All addresses below are module-relative.
+#include &quot;common.h&quot;
+#include &quot;hud.h&quot;
+#include &lt;intrin.h&gt;
+
+namespace {
+using Address = uintptr_t;
+using Control = void (*)(short);
+using Frame = void (*)();
+Address exe, game;
+Session* settings;
+HANDLE mapping; // shared for the lifetime of the pinned module
+LONG installed;
+DWORD frameThread;
+LONG owner;
+bool busy;
+int rate = -1;
+ULONGLONG showUntil;
+LARGE_INTEGER frequency;
+template&lt;class T&gt; T&amp; at(Address a) { return *reinterpret_cast&lt;T*&gt;(a); }
+Address ptr(int offset) { return at&lt;Address&gt;(game + offset); }
+short word(Address a) { return at&lt;short&gt;(a); }
+Address&amp; slot(int n) { return at&lt;Address&gt;(game + 0x420db8 + n*0x900); }
+bool loaded(int n) { return (at&lt;unsigned char&gt;(game + 0x420df6 + n*0x900) &amp; 1) != 0; }
+bool change(Address&amp; cell, Address expected, Address value) {
+    return InterlockedCompareExchange64(reinterpret_cast&lt;LONG64*&gt;(&amp;cell), value, expected)
+        == static_cast&lt;LONG64&gt;(expected);
+}
+struct Level {
+    Address items, rooms, lara;
+    int number;
+    bool operator==(const Level&amp;) const = default;
+};
+Level level;
+Level inspectLevel() {
+    Level a{ptr(0x420d78),ptr(0x420d68),ptr(0x33ea90),at&lt;int&gt;(game+0x105ab8)};
+    int index = word(game+0x33e8e0);
+    if (!a.items || !a.rooms || !a.lara || ((a.lara | a.items | a.rooms) &amp; 3) ||
+        index &lt; 0 || a.lara != a.items + index*0xe50 || word(a.lara+0x10) ||
+        at&lt;Address&gt;(a.lara+0x50) != game+0x33e8e0 ||
+        unsigned(word(a.lara+0x1c)) &gt;= 4096 || unsigned(word(a.lara+0x12)) &gt;= 256 ||
+        word(a.lara+0x26) &lt;= 0) return {};
+    return a;
+}
+int readFault(DWORD code) {
+    return code == EXCEPTION_ACCESS_VIOLATION ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH;
+}
+Level activeLevel() {
+    // Level storage can disappear on a load. Never wrap the game&#x27;s own code in SEH.
+    __try { return inspectLevel(); }
+    __except (readFault(GetExceptionCode())) { return {}; }
+}
+struct Actor {
+    Address ai;
+    short room, queue, health, state;
+    bool operator==(const Actor&amp;) const = default;
+};
+struct Fraction {
+    Address ai;
+    int object, carry;
+    int steps(int speed, int n, Address identity) {
+        if (ai != identity || object != n) *this = {identity,n,0};
+        int total = speed + carry;
+        carry = total % 10;
+        return total / 10;
+    }
+};
+Fraction fractions[32768];
+bool validLease() {
+    return current(settings) &amp;&amp; read(settings-&gt;owner) == owner;
+}
+Actor inspectActor(short id, int n, Address wrapper) {
+    if (!validLease() || read(settings-&gt;speed) != rate || slot(n) != wrapper ||
+        !loaded(n) || !level.items || activeLevel() != level) return {};
+    Address item = level.items + id*0xe50;
+    if (word(item+0x10) != n || word(item+0x26) &lt;= 0 || (word(item+0x1e4)&amp;7) != 3)
+        return {};
+    return {at&lt;Address&gt;(item+0x50),word(item+0x1c),word(game+0x12629c),
+            word(level.lara+0x26),word(level.lara+0x12)};
+}
+Actor sample(short id, int n, Address wrapper) {
+    __try { return inspectActor(id,n,wrapper); }
+    __except (readFault(GetExceptionCode())) { return {}; }
+}
+LONGLONG ticks() {
+    LARGE_INTEGER t;
+    QueryPerformanceCounter(&amp;t);
+    return t.QuadPart;
+}
+void advance(short id, int n, Address self, Control step) {
+    Actor before = sample(id,n,self);
+    if (!before.ai) {
+        fractions[id] = {};
+        return step(id);
+    }
+    int count = fractions[id].steps(rate,n,before.ai);
+    if (!count) return;
+    busy = true;
+    step(id);
+    auto end = ticks() + frequency.QuadPart/200; // 5 ms, discard unspent work
+    for (int i = 1; i &lt; count &amp;&amp; ticks() &lt; end; i++) {
+        if (sample(id,n,self) != before) break;
+        step(id);
+    }
+    busy = false;
+}
+template&lt;int N, int Offset&gt; __declspec(noinline) void control(short id) {
+    auto step = reinterpret_cast&lt;Control&gt;(game+Offset);
+    if (id &lt; 0 || Address(_ReturnAddress()) != game+0x54e7e ||
+        GetCurrentThreadId() != frameThread || busy) return step(id);
+    advance(id,N,Address(&amp;control&lt;N,Offset&gt;),step);
+}
+
+struct Entry { int n, offset; Control wrapper; };
+#define ENTRY(n, rva) {n,rva,control&lt;n,rva&gt;}
+const Entry entries[] = {
+    ENTRY(7,0x4e6d0), ENTRY(8,0x1620), ENTRY(9,0x10e0), ENTRY(10,0xbaa0),
+    ENTRY(11,0xb5c0), ENTRY(12,0x4eed0), ENTRY(13,0x4eed0), ENTRY(14,0x4eed0),
+    ENTRY(15,0x36bf0), ENTRY(16,0x3b610), ENTRY(17,0x3bba0), ENTRY(18,0xc930),
+    ENTRY(19,0xc1a0), ENTRY(20,0x4bac0), ENTRY(21,0x4bac0), ENTRY(22,0x4bac0),
+    ENTRY(23,0x4b460), ENTRY(24,0x4d510), ENTRY(27,0x353d0), ENTRY(28,0x36080),
+    ENTRY(30,0x372c0), ENTRY(31,0x37df0), ENTRY(32,0x38520), ENTRY(33,0x32690),
+    ENTRY(34,0x31d00)
+};
+#undef ENTRY
+bool restoreActors() {
+    bool ok = true;
+    for (auto e : entries) {
+        Address&amp; cell = slot(e.n);
+        if (cell == Address(e.wrapper)) {
+            if (!change(cell,Address(e.wrapper),game+e.offset) || cell != game+e.offset)
+                ok = false;
+        }
+    }
+    level = {};
+    rate = -1;
+    return ok;
+}
+State bindActors() {
+    auto next = activeLevel();
+    int speed = read(settings-&gt;speed);
+    if (speed &lt; 0 || speed &gt; maxRate) return Conflict;
+    if (level != next &amp;&amp; !restoreActors()) return Conflict;
+    if (!next.items) return Waiting;
+    bool any = false, reset = speed != rate;
+    for (auto e : entries) {
+        Address&amp; cell = slot(e.n);
+        if (!loaded(e.n)) {
+            if (cell == Address(e.wrapper) &amp;&amp; !change(cell,Address(e.wrapper),game+e.offset)) return Conflict;
+            continue;
+        }
+        any = true;
+        if (cell == Address(e.wrapper)) continue;
+        if (!change(cell,game+e.offset,Address(e.wrapper)) || cell != Address(e.wrapper))
+            return Conflict;
+        reset = true;
+    }
+    if (reset) {
+        memset(fractions,0,sizeof fractions);
+        showUntil = GetTickCount64()+1800;
+    }
+    level = next;
+    rate = speed;
+    return any ? Playing : Waiting;
+}
+
+Address&amp; frameSlot() { return at&lt;Address&gt;(exe+0x38f518); }
+void present() {
+    auto original = reinterpret_cast&lt;Frame&gt;(exe+0xf690);
+    if (InterlockedCompareExchange(&amp;installed,1,1) != 1) return original();
+    DWORD thread = GetCurrentThreadId();
+    if (!frameThread) frameThread = thread;
+    if (thread != frameThread || busy) return original();
+    bool mapped = Address(GetModuleHandleW(L&quot;tomb1.dll&quot;)) == game;
+    State status = Restored;
+    if (mapped &amp;&amp; validLease() &amp;&amp; ptr(0x420d70) == exe+0x38f400) {
+        status = bindActors();
+        if (status == Playing &amp;&amp; read(settings-&gt;hud) &amp;&amp; GetTickCount64() &lt; showUntil)
+            drawSpeed(at&lt;HDC&gt;(exe+0xc6ab880),rate);
+    }
+    if (status == Restored || status == Conflict) {
+        if (mapped &amp;&amp; !restoreActors()) status = Conflict;
+        if (!change(frameSlot(),Address(present),Address(original)) ||
+            frameSlot() != Address(original)) status = Conflict;
+        InterlockedExchange(&amp;settings-&gt;state,status);
+        InterlockedExchange(&amp;installed,0);
+    } else InterlockedExchange(&amp;settings-&gt;state,status);
+    original();
+}
+bool sameCode(const File&amp; file, Address base, int offset, size_t count = 16) {
+    // Both verified images map .text from file offset 0x400 to RVA 0x1000.
+    return !memcmp(reinterpret_cast&lt;void*&gt;(base+offset),file.data.data()+offset-0xc00,count);
+}
+bool validate() {
+    auto path = pathOf();
+    auto dll = sibling(path,L&quot;1\\tomb1.dll&quot;);
+    auto module = GetModuleHandleW(L&quot;tomb1.dll&quot;);
+    if (!module || _wcsicmp(path.c_str(),sibling(path,L&quot;tomb123.exe&quot;).c_str()) ||
+        _wcsicmp(pathOf(module).c_str(),dll.c_str())) return false;
+    File a(path), b(dll);
+    if (!a.matches(exeHash) || !b.matches(gameHash)) return false;
+    exe = Address(GetModuleHandleW(nullptr));
+    game = Address(module);
+    auto imageSize = [](Address base) {
+        return at&lt;IMAGE_NT_HEADERS&gt;(base+at&lt;IMAGE_DOS_HEADER&gt;(base).e_lfanew).OptionalHeader.SizeOfImage;
+    };
+    if (imageSize(exe)!=0xc973000 || imageSize(game)!=0x507000 ||
+        ptr(0x420d70)!=exe+0x38f400 || frameSlot()!=exe+0xf690 ||
+        !sameCode(a,exe,0xf690) || !sameCode(a,exe,0xf814,32) ||
+        !sameCode(b,game,0x54e6e) || !sameCode(b,game,0x6436d,6)) return false;
+    for (auto e : entries) if (!sameCode(b,game,e.offset)) return false;
+    return true;
+}
+void start() {
+    if (InterlockedCompareExchange(&amp;installed,-1,0) != 0) return;
+    if (!settings) settings = session(GetCurrentProcess(),false,mapping);
+    if (current(settings) &amp;&amp; read(settings-&gt;state) == Starting) {
+        owner = read(settings-&gt;owner);
+        HMODULE self;
+        // A pending frame or game callback must never return into an unloaded DLL.
+        if (validate() &amp;&amp; QueryPerformanceFrequency(&amp;frequency) &amp;&amp;
+            GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN|GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
+                               reinterpret_cast&lt;LPCWSTR&gt;(&amp;start),&amp;self) &amp;&amp; validLease()) {
+            frameThread = 0;
+            level = {};
+            rate = -1;
+            if (change(frameSlot(),exe+0xf690,Address(present))) {
+                InterlockedExchange(&amp;settings-&gt;state,AwaitFrame);
+                InterlockedExchange(&amp;installed,1);
+                return;
+            }
+        }
+        InterlockedExchange(&amp;settings-&gt;state,Conflict);
+    }
+    release(settings,mapping);
+    InterlockedExchange(&amp;installed,0);
+}
+} // namespace
+
+extern &quot;C&quot; __declspec(dllexport) LRESULT CALLBACK GameNotice(int code, WPARAM w, LPARAM l) {
+    if (code == HC_ACTION) start();
+    return CallNextHookEx(nullptr,code,w,l);
+}
+
+extern &quot;C&quot; __declspec(dllexport) BOOL OfflineCheck() {
+    if (installed || game) return FALSE;
+    for (int speed : {0,1,10,15,30,44,99999}) {
+        Fraction f{};
+        int sum = 0;
+        for (int i = 0; i &lt; 10; ++i) sum += f.steps(speed,8,1);
+        if (sum != speed) return FALSE;
+    }
+    Fraction f{};
+    if (f.steps(5,8,1) || f.steps(5,8,2) || f.steps(5,9,2) || !f.steps(5,9,2)) return FALSE;
+    Bytes memory(0x507000);
+    game = Address(memory.data());
+    Session s{1,Starting,15,1,1,1};
+    settings = &amp;s;
+    auto items = game+0x200000;
+    at&lt;Address&gt;(game+0x420d78) = at&lt;Address&gt;(game+0x33ea90) = items;
+    at&lt;Address&gt;(game+0x420d68) = game;
+    at&lt;Address&gt;(items+0x50) = game+0x33e8e0;
+    at&lt;short&gt;(items+0x26) = 100;
+    for (auto e : entries) {
+        at&lt;unsigned char&gt;(game+0x420df6+e.n*0x900) = 1;
+        slot(e.n) = game+e.offset;
+    }
+    slot(5) = 123;
+    bool ok = bindActors()==Playing &amp;&amp; slot(5)==123;
+    for (auto e : entries) ok &amp;= slot(e.n)==Address(e.wrapper);
+    QueryPerformanceFrequency(&amp;frequency);
+    owner = 1;
+    Address bat = items+0xe50;
+    at&lt;short&gt;(bat+0x10) = 8;
+    at&lt;short&gt;(bat+0x26) = 6;
+    at&lt;short&gt;(bat+0x1e4) = 3;
+    at&lt;Address&gt;(bat+0x50) = game;
+    static int calls;
+    calls = 0;
+    auto run = [&amp;](LONG speed, Control action) {
+        s.speed = speed;
+        s.beat = GetTickCount64();
+        ok &amp;= bindActors()==Playing;
+        advance(1,8,slot(8),action);
+    };
+    auto count = [](short){ ++calls; };
+    run(0,count);
+    ok &amp;= calls==0;
+    run(15,count);
+    run(15,count);
+    ok &amp;= calls==3;
+    run(44,[](short) { ++calls; --at&lt;short&gt;(level.lara+0x26); });
+    ok &amp;= calls==4;
+    run(44,[](short) { ++calls; ++at&lt;short&gt;(game+0x12629c); });
+    ok &amp;= calls==5;
+    s.enabled = 0;
+    run(0,count);
+    ok &amp;= calls==6;
+    s.enabled = 1;
+    at&lt;short&gt;(bat+0x26) = 0;
+    run(0,count);
+    ok &amp;= calls==7;
+    at&lt;short&gt;(items+0x26) = 0;
+    ok &amp;= bindActors()==Waiting;
+    for (auto e : entries) ok &amp;= slot(e.n)==game+e.offset;
+    at&lt;short&gt;(items+0x26) = 100;
+    ok &amp;= bindActors()==Playing;
+    slot(34) = 456;
+    ok &amp;= bindActors()==Conflict &amp;&amp; restoreActors() &amp;&amp; slot(34)==456 &amp;&amp; slot(5)==123;
+    game = 0;
+    settings = nullptr;
+    return ok;
+}
+</code></pre></details><details><summary>common.h</summary><pre><code>#pragma once
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include &lt;windows.h&gt;
+#include &lt;bcrypt.h&gt;
+#include &lt;algorithm&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+using std::wstring;
+using Bytes = std::vector&lt;unsigned char&gt;;
+constexpr auto exeHash = L&quot;614f9578215a213a0950b0cb1533d7d416fb5eb1daac6e6375da0e08c8e2b729&quot;;
+constexpr auto gameHash = L&quot;979990f9a2db7474e2b18f204d748cecb5aae2b72cec5ed05e0a2353683a1687&quot;;
+constexpr LONG maxRate = 99999; // tenths
+enum State : LONG { Starting, Waiting, Playing, Restored, Conflict, AwaitFrame };
+struct Session {
+    volatile LONG64 beat;
+    volatile LONG state, speed, hud, enabled, owner;
+};
+static_assert(sizeof(void*) == 8 &amp;&amp; sizeof(Session) == 32);
+
+inline LONG read(volatile LONG&amp; n) { return InterlockedCompareExchange(&amp;n, 0, 0); }
+inline bool current(Session* s, LONG64 now = GetTickCount64()) {
+    if (!s || !read(s-&gt;enabled)) return false;
+    auto beat = InterlockedCompareExchange64(&amp;s-&gt;beat, 0, 0);
+    return beat &gt; 0 &amp;&amp; beat &lt;= now &amp;&amp; now - beat &lt; 1000;
+}
+inline wstring sessionName(HANDLE process) {
+    FILETIME t, e, k, u;
+    if (!GetProcessTimes(process, &amp;t, &amp;e, &amp;k, &amp;u)) return {};
+    wchar_t text[100];
+    swprintf_s(text, L&quot;Local\\TR1.EnemySpeed.v1.%lu.%08lx%08lx&quot;, GetProcessId(process),
+               t.dwHighDateTime, t.dwLowDateTime);
+    return text;
+}
+inline Session* session(HANDLE process, bool create, HANDLE&amp; mapping) {
+    auto name = sessionName(process);
+    if (name.empty()) return nullptr;
+    HANDLE h = create ? CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE,
+        0, sizeof(Session), name.c_str()) : OpenFileMappingW(FILE_MAP_WRITE, FALSE, name.c_str());
+    if (!h) return nullptr;
+    auto view = static_cast&lt;Session*&gt;(MapViewOfFile(h, FILE_MAP_WRITE, 0, 0, sizeof(Session)));
+    // An open view preserves the bytes, but closing the last handle removes
+    // the name. The peer must still be able to open it after startup.
+    if (view) mapping = h;
+    else CloseHandle(h);
+    return view;
+}
+inline void release(Session*&amp; view, HANDLE&amp; mapping) {
+    if (view) UnmapViewOfFile(view);
+    if (mapping) CloseHandle(mapping);
+    view = nullptr;
+    mapping = nullptr;
+}
+inline wstring pathOf(HMODULE m = nullptr) {
+    wchar_t path[32768];
+    DWORD len = GetModuleFileNameW(m, path, ARRAYSIZE(path));
+    return len &amp;&amp; len &lt; ARRAYSIZE(path) ? wstring(path, len) : L&quot;&quot;;
+}
+inline wstring sibling(const wstring&amp; path, const wchar_t* name) {
+    return path.substr(0, path.find_last_of(L&#x27;\\&#x27;) + 1) + name;
+}
+
+struct File {
+    HANDLE h;
+    Bytes data;
+    explicit File(const wstring&amp; path) : h(CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ,
+        nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr)) {}
+    ~File() { if (h != INVALID_HANDLE_VALUE) CloseHandle(h); }
+    File(const File&amp;) = delete;
+    bool matches(const wchar_t* expected) {
+        LARGE_INTEGER size;
+        if (!GetFileSizeEx(h, &amp;size) || size.QuadPart &lt;= 0 || size.QuadPart &gt; 4000000) return false;
+        DWORD count;
+        data.resize(size.LowPart);
+        if (!ReadFile(h, data.data(), size.LowPart, &amp;count, nullptr) || count != size.LowPart) return false;
+        unsigned char hash[32];
+        if (BCryptHash(BCRYPT_SHA256_ALG_HANDLE, nullptr, 0, data.data(), count, hash, 32) &lt; 0)
+            return false;
+        wchar_t hex[65];
+        for (int i = 0; i &lt; 32; ++i) swprintf_s(hex + i * 2, 3, L&quot;%02x&quot;, hash[i]);
+        return !_wcsicmp(hex, expected);
+    }
+};
+inline bool supported(const wstring&amp; path) {
+    if (path.empty() || _wcsicmp(path.c_str(), sibling(path, L&quot;tomb123.exe&quot;).c_str())) return false;
+    return File(path).matches(exeHash) &amp;&amp; File(sibling(path, L&quot;1\\tomb1.dll&quot;)).matches(gameHash);
+}
+
+struct Keys {
+    int direction = 0;
+    ULONGLONG next = 0;
+    bool blocked = true;
+    int poll(bool focused, bool plus, bool minus, ULONGLONG now) {
+        if (!focused || plus == minus) {
+            blocked = !focused || plus;
+            direction = 0;
+            return 0;
+        }
+        if (blocked) return 0;
+        int d = plus ? 1 : -1;
+        if (direction == d &amp;&amp; now &lt; next) return 0;
+        next = now + (direction == d ? 300 : 500);
+        return direction = d;
+    }
+};
+</code></pre></details><details><summary>hud.h</summary><pre><code>#pragma once
+#include &lt;gl/GL.h&gt;
+
+static void drawSpeed(HDC dc, int speed) {
+    RECT r{};
+    if (!dc || wglGetCurrentDC() != dc || !GetClientRect(WindowFromDC(dc), &amp;r)) return;
+    constexpr char alphabet[] = &quot;ENMYSPDx.0123456789&quot;;
+    constexpr unsigned char glyphs[][7] = {
+        {31,16,16,30,16,16,31},{17,25,25,21,19,19,17},{17,27,21,21,17,17,17},
+        {17,17,10,4,4,4,4},{15,16,16,14,1,1,30},{30,17,17,30,16,16,16},
+        {30,17,17,17,17,17,30},{0,0,17,10,4,10,17},{0,0,0,0,0,6,6},
+        {14,17,19,21,25,17,14},{4,12,4,4,4,4,14},{14,17,1,2,4,8,31},
+        {30,1,1,14,1,1,30},{2,6,10,18,31,2,2},{31,16,16,30,1,1,30},
+        {14,16,16,30,17,17,14},{31,1,2,4,8,8,8},{14,17,17,14,17,17,14},
+        {14,17,17,15,1,1,14}
+    };
+    char text[32];
+    int width = 10 + 6 * sprintf_s(text, &quot;ENEMY SPEED %d.%dx&quot;, speed/10, speed%10);
+    if (r.right &lt; width || r.bottom &lt; 64) return;
+    int scale = std::min(r.right / width, std::max(1L, (r.bottom + 200) / 400));
+    int x = (r.right - width * scale) / 2, y = r.bottom * 88 / 100;
+    using Bind = void (APIENTRY*)(GLenum, GLuint);
+    GLint fbo = 0, target = 0;
+    glGetIntegerv(0x8ca6, &amp;fbo); // GL_DRAW_FRAMEBUFFER_BINDING
+    Bind bind = nullptr;
+    if (fbo) {
+        auto p = reinterpret_cast&lt;intptr_t&gt;(wglGetProcAddress(&quot;glBindFramebuffer&quot;));
+        if (p &lt;= 3) return;
+        bind = reinterpret_cast&lt;Bind&gt;(p);
+        bind(0x8ca9, 0);
+    }
+    glGetIntegerv(GL_DRAW_BUFFER, &amp;target);
+    if (target == GL_BACK || target == GL_BACK_LEFT) {
+        GLint box[4];
+        GLfloat color[4];
+        GLboolean mask[4];
+        auto clipped = glIsEnabled(GL_SCISSOR_TEST);
+        glGetIntegerv(GL_SCISSOR_BOX, box);
+        glGetFloatv(GL_COLOR_CLEAR_VALUE, color);
+        glGetBooleanv(GL_COLOR_WRITEMASK, mask);
+        glEnable(GL_SCISSOR_TEST);
+        glColorMask(1,1,1,1);
+        auto fill = [&amp;](int a, int b, int w, int h) {
+            glScissor(x+a*scale, y+b*scale, w*scale, h*scale);
+            glClear(GL_COLOR_BUFFER_BIT);
+        };
+        glClearColor(.012f,.018f,.028f,1);
+        fill(0,0,width,15);
+        glClearColor(.9f,.93f,.95f,1);
+        for (int i = 0; text[i]; i++) {
+            if (i == 12) glClearColor(1,.65f,.14f,1);
+            auto letter = strchr(alphabet, text[i]);
+            if (!letter) continue;
+            for (int row = 0; row &lt; 7; row++) {
+                int bits = glyphs[letter-alphabet][row];
+                for (int j = 0; j &lt; 5;) {
+                    int start = j++;
+                    if (!(bits &amp; (16 &gt;&gt; start))) continue;
+                    while (j &lt; 5 &amp;&amp; (bits &amp; (16 &gt;&gt; j))) ++j;
+                    fill(5+i*6+start, 10-row, j-start, 1);
+                }
+            }
+        }
+        glColorMask(mask[0],mask[1],mask[2],mask[3]);
+        glClearColor(color[0],color[1],color[2],color[3]);
+        glScissor(box[0],box[1],box[2],box[3]);
+        if (!clipped) glDisable(GL_SCISSOR_TEST);
+    }
+    if (bind) bind(0x8ca9, fbo);
+}
+</code></pre></details><details><summary>build.cmd</summary><pre><code>@echo off
+setlocal
+set &quot;OUT=%~f1&quot;
+if not defined OUT set &quot;OUT=%~dp0build&quot;
+if not exist &quot;%OUT%&quot; mkdir &quot;%OUT%&quot; || exit /b 1
+if &quot;%VSCMD_ARG_TGT_ARCH%&quot;==&quot;x64&quot; goto compile
+for /f &quot;usebackq tokens=*&quot; %%I in (`&quot;%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe&quot; -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set &quot;VSROOT=%%I&quot;
+if not defined VSROOT exit /b 1
+call &quot;%VSROOT%\VC\Auxiliary\Build\vcvars64.bat&quot; || exit /b 1
+:compile
+pushd &quot;%OUT%&quot; || exit /b 1
+set &quot;FLAGS=/nologo /std:c++20 /utf-8 /EHsc /MT /O2 /W4 /WX /Brepro /DUNICODE /D_UNICODE&quot;
+set &quot;LINKFLAGS=/link /INCREMENTAL:NO /Brepro user32.lib bcrypt.lib&quot;
+cl %FLAGS% /LD &quot;%~dp0enemy.cpp&quot; /Fe:EnemySpeed.dll %LINKFLAGS% opengl32.lib || goto fail
+set &quot;DIGEST=&quot;
+for /f %%I in (&#x27;powershell.exe -NoProfile -NonInteractive -Command &quot;[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes(&#x27;EnemySpeed.dll&#x27;))).Replace(&#x27;-&#x27;,&#x27;&#x27;)&quot;&#x27;) do set &quot;DIGEST=%%I&quot;
+if not defined DIGEST goto fail
+echo #define DLL_HASH L&quot;%DIGEST%&quot;&gt;dll_digest.h
+cl %FLAGS% /I. &quot;%~dp0launcher.cpp&quot; /Fe:EnemySpeed.exe %LINKFLAGS% /SUBSYSTEM:WINDOWS shell32.lib gdi32.lib || goto fail
+start &quot;&quot; /wait EnemySpeed.exe --self-test
+if errorlevel 1 goto fail
+echo Offline checks passed.
+popd
+exit /b 0
+:fail
+popd
+exit /b 1
+</code></pre></details></section></main>
+<footer class="wrap"><span>Tomb Raider Glitch Lab · 2026</span><span>Each guide distinguishes verified results from pending work.</span></footer></body></html>
