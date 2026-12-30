@@ -13,6 +13,7 @@ for the original games, community engines and custom levels.
 | [Research catalogue](https://markschareina.github.io/tomb-raider-glitch-lab/research/) | Cases identified by ID and name, including unfinished investigations, evidence gaps and next steps. |
 | [Glitch guides](https://markschareina.github.io/tomb-raider-glitch-lab/glitches/flare-climb-slide-load/) | Technique explanations and level-specific applications, including Temple Mudslide and Nevada Quick Quad Access. |
 | [Technical reference](https://markschareina.github.io/tomb-raider-glitch-lab/technical/) | Game-specific technical documentation and analysis. |
+| [Mods](https://markschareina.github.io/tomb-raider-glitch-lab/mods/) | [Enemy Speed for TR1 Remastered](https://markschareina.github.io/tomb-raider-glitch-lab/mods/enemy-speed/) with a portable Windows download, controls, troubleshooting, C++ source and checksums. |
 | [Mechanism reconstructions](https://markschareina.github.io/tomb-raider-glitch-lab/technical/reconstructions/) | Illustrated explanations, including Sophia knockback, with scoped evidence and limitations. |
 | [Level Inspector](https://markschareina.github.io/tomb-raider-glitch-lab/tools/level-inspector/) | Explore local level geometry, textures, rooms, sectors, portals and triggers in your browser. |
 

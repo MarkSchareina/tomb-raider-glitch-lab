@@ -827,6 +827,42 @@
           "sha256": "6dddc5cc8eb32a04370ba243821c559abd9c3bd6e40e56cc6c54d738bb2d68ec"
         }
       ]
+    },
+    {
+      "source_commit": "04f55348f874c62ff220275eba7613bf65c10026",
+      "scope": "Release Enemy Speed 0.1.3 beta with the portable Windows package, source viewer, checksums, player guide, freeze controls and Challenge Mode workaround. Link the guide from the public README.",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 4477,
+          "sha256": "3a67f98b407c195c70adf2584a40bff0d739eb9cc449510c930272a07b6912a7"
+        },
+        {
+          "path": "docs/mods/index.html",
+          "bytes": 8325,
+          "sha256": "eaee067569ddca5dcf1083735f06bb2ea5e329e85ea0048f3263008732f17348"
+        },
+        {
+          "path": "docs/mods/enemy-speed/checksums.txt",
+          "bytes": 686,
+          "sha256": "126c3996499281f7b32777f27f00e573d6df174170dcd9fbd9a218261e169bc9"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 58702,
+          "sha256": "811aade80df5e55bf7e6fb088240e7cb776e95dd312ba40b82a314a940a705e4"
+        },
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.3-beta-source.zip",
+          "bytes": 34907,
+          "sha256": "75d353bedce5a07326f35f2827fe7038512be98c5fb55b87cb02df33d9914647"
+        },
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.3-beta-win64.zip",
+          "bytes": 205209,
+          "sha256": "ade8e7fb7ff8f41b30dd9f3e815225644d285ae8effc660a9159c267affaa8e1"
+        }
+      ]
     }
   ]
 }

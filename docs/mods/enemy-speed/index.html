@@ -1,13 +1,75 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Version 0.1.0 beta · Tomb Raider I Remastered · C++20"><title>Enemy Speed source · Tomb Raider Glitch Lab</title><link rel="stylesheet" href="../../assets/site.css"></head>
+<meta name="description" content="Tomb Raider I Remastered · 0.1.3 beta · Windows x64 · Steam build 25209630"><title>Enemy Speed · Tomb Raider Glitch Lab</title><link rel="stylesheet" href="../../assets/site.css"></head>
 <body><a class="skip" href="#content">Skip to content</a><header class="wrap"><a class="brand" href="../../index.html">TOMB RAIDER <span>GLITCH LAB</span></a><nav aria-label="Main navigation"><a href="../../index.html">Home</a> · <a href="../../research/index.html">All cases</a> · <a href="../../glitches/index.html">Glitches</a> · <a href="../../games/index.html">Games</a> · <a href="../../technical/index.html">Technical</a> · <a href="../index.html">Mods</a></nav></header>
-<main id="content" class="wrap"><section class="compact-hero"><p class="eyebrow">Remastered · Reproduce & understand</p><h1>Enemy Speed source</h1><p class="lead">Version 0.1.0 beta · Tomb Raider I Remastered · C++20</p></section><p><a href="../index.html">← Mods and checksums</a> · <a download href="EnemySpeed-0.1.0-beta-source.zip">Download source ZIP</a></p><p>These files come directly from the source archive. To build on Windows, extract the ZIP, install the Visual Studio x64 C++ tools and Windows SDK, then run <code>build.cmd</code>. The build runs offline checks automatically.</p><section><h2>Files</h2><p>The source ZIP also includes <code>EnemySpeed.ico</code>, the Windows icon embedded in the launcher.</p><details open><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.0 beta
+<main id="content" class="wrap"><section class="compact-hero"><p class="eyebrow">Remastered · Reproduce & understand</p><h1>Enemy Speed</h1><p class="lead">Tomb Raider I Remastered · 0.1.3 beta · Windows x64 · Steam build 25209630</p></section>
+<section id="start">
+  <p>Freeze a charging enemy, choose its next speed and resume the fight.
+  Lara and traps keep moving at their usual speed. Contact and projectiles can still hurt Lara.</p>
+  <p><a class="button" download href="EnemySpeed-0.1.3-beta-win64.zip">Download for Windows · 200 KiB</a></p>
+  <p>Unsigned beta · <a href="../index.html#checks">Check your download</a> ·
+  <a href="#controls">Controls</a> · <a href="#help">Troubleshooting</a> · <a href="#source">Source code</a></p>
+  <h2>Start playing</h2>
+  <ol>
+    <li>Close the game and any previous launcher. Extract the whole ZIP to a writable folder
+    outside the game directory. Keep <code>EnemySpeed.exe</code> and <code>EnemySpeed.dll</code> together.</li>
+    <li>Run <code>EnemySpeed.exe</code> and choose <strong>Launch on Steam</strong>.
+    Select Tomb Raider I and load a level with enemies. Use a separate save slot.</li>
+    <li>Wait for <strong>Active</strong>. Leave the launcher open and switch to the game.</li>
+  </ol>
+</section>
+<section id="controls">
+  <h2>Change speed during a fight</h2>
+  <div class="ingredients controls">
+    <article><h3>Adjust</h3>
+      <p>Tap <kbd>+</kbd> or <kbd>−</kbd> on the keyboard or numpad for a 0.1× step.
+      Hold to repeat. The rate picks up after one second and again after two.</p>
+      <p>Try 0.1× for slow motion, 1.0× for normal play or 1.5× for a faster fight.</p></article>
+    <article><h3>Freeze and resume</h3>
+      <p>Press <kbd>#</kbd> or click <strong>Freeze enemies</strong>.
+      On US keyboards use <kbd>Shift</kbd> + <kbd>3</kbd>.</p>
+      <p>Set the next speed with <kbd>+</kbd> or <kbd>−</kbd>. Enemies stay frozen
+      until you press <kbd>#</kbd> again or click <strong>Resume</strong>.</p></article>
+  </div>
+  <h3>Try it at 1.5×</h3>
+  <p>Freeze, then tap <kbd>+</kbd> twice. The display reads <code>FROZEN · RESUME AT 1.7x</code>.
+  Press <kbd>#</kbd> to start the enemies moving at 1.7×. The lowest resume speed is 0.1×.</p>
+  <p>If you reach 0.0× by tapping <kbd>−</kbd> during play, <kbd>+</kbd> immediately starts
+  enemies at 0.1×. Use <kbd>#</kbd> when you want to adjust the speed while they stay still.</p>
+  <p>Use <strong>In-game display</strong> to hide or show the brief speed message.
+  The launcher remembers the current speed, freeze state, resume speed and display setting
+  in <code>EnemySpeed.ini</code> across loads and restarts.</p>
+</section>
+<section id="help">
+  <h2>Troubleshooting</h2>
+  <details><summary>The launcher never shows Active</summary>
+    <p>Check that you have Steam build 25209630 and a playable TR1 level with enemies.
+    Choose <strong>Retry</strong>. If necessary, close both programs and restart with the
+    EXE and DLL from the same ZIP. Release the keys after loading or switching windows.</p></details>
+  <details><summary>Why is an extra Challenge Mode enemy invisible?</summary>
+    <p>Some extra enemies in Lost Valley can stay assigned to the wrong room at 0.0×.
+    <a href="../index.html#challenge-mode-visibility">See the comparison and workaround</a>.</p></details>
+  <details><summary>Why does a high setting feel slower than expected?</summary>
+    <p>Combat and state changes can interrupt extra enemy updates. Each actor also has a
+    five-millisecond budget for extra work. Very high settings can slow the game.</p></details>
+  <details><summary>How do I stop or remove the mod?</summary>
+    <p>Choose <strong>Disable mod</strong> or close the launcher to restore normal speed.
+    Close the game too before deleting the extracted folder. To reset just the settings,
+    close the launcher and remove <code>EnemySpeed.ini</code>.</p></details>
+</section>
+<section id="source">
+  <h2>Source code</h2>
+  <p><a download href="EnemySpeed-0.1.3-beta-source.zip">Download C++ source</a> ·
+  <a href="../index.html#checks">SHA-256 and SHA-1</a></p>
+  <p>These files come directly from the source archive, which also includes
+  <code>EnemySpeed.ico</code>. To build on Windows, extract the ZIP, install the Visual Studio
+  x64 C++ tools and Windows SDK, then run <code>build.cmd</code>.
+  The build runs offline checks automatically.</p><details open><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.3 beta
 Windows 10 (1607+) or 11, x64   |   Steam build 25209630 only
 
-Unofficial, unsigned single-player mod. The native port has been checked
-offline with simulated game data. Live gameplay, the HUD and reloading
-still need testing. Use a separate save slot.
+Unofficial, unsigned single-player mod. Use a separate save slot.
+This beta includes support for enemies added by Challenge Mode room
+triggers. Close the game and the old launcher before switching versions.
 
 GET STARTED
 1. Compare the ZIP&#x27;s SHA-256 with a digest you trust before opening it.
@@ -16,9 +78,22 @@ GET STARTED
    administrator rights, bridge, Python, Frida or extra runtime required.
 3. Run EnemySpeed.exe. Use Launch on Steam or open the game yourself.
    Select Tomb Raider I and load a level with enemies. Wait for Active.
-4. Keep the launcher running. With the game focused, use + or - on the
-   keyboard or numpad. Hold for half a second to repeat every 0.3 seconds.
-   Release both keys after switching windows or loading a level.
+4. Keep the launcher running. Use the controls below with the game in
+   focus. Release the keys after switching windows or loading a level.
+
+CONTROLS
+Tap + or - on the keyboard or numpad for a single 0.1x step. Hold either
+key for 0.45 seconds to start repeating. Repeats speed up after one and
+two seconds. Release to stop. The launcher buttons take one step per click.
+
+Press # (Shift+3 on US keyboards) or click Freeze enemies to jump to 0.0x.
+While frozen, tap or hold + or - to set the speed for later. The launcher
+and HUD show the selected speed. Enemies stay at 0.0x until you press #
+again or click Resume. For example, freeze at 1.5x and tap + twice. The
+HUD shows FROZEN with a resume speed of 1.7x. Press # to apply 1.7x.
+
+The minimum resume speed is 0.1x. Outside freeze mode, stepping down to
+0.0x manually still lets you start at 0.1x with +.
 
 The default is 1.0x. Each step changes the requested rate by 0.1x.
 0.0x stops active, living enemies. 0.1x is slow motion, 1.5x gives three
@@ -29,8 +104,9 @@ actor and checks for combat or state changes limit the effective rate.
 High values can slow the game or cause unexpected behavior.
 
 The English HUD appears for 1.8 seconds on changes. Use In-game display
-to toggle it. The launcher remembers the setting in EnemySpeed.ini beside
-the EXE. Remove the INI while the launcher is closed to reset to defaults.
+to toggle it. The launcher remembers the speed, freeze state, resume speed
+and HUD setting in EnemySpeed.ini beside the EXE. Remove the INI while the
+launcher is closed to reset to defaults.
 There is no session timer. The launcher renews a one-second heartbeat.
 On a detected load the mod waits for valid game data and keeps the speed.
 
@@ -42,6 +118,11 @@ calls can finish. Close both programs before replacing or deleting the
 folder. Game progress and saved changes are not undone.
 
 TROUBLESHOOTING
+In The Lost Valley, a Challenge Mode enemy assigned to the wrong room can
+disappear from view at 0.0x. Let it move briefly, then freeze it again.
+For a slow adjustment, step down to 0.0x manually, tap + for 0.1x and
+tap - once the enemy appears. Other active enemies also advance.
+
 Use the original supported Steam files. Other builds, TR2 and TR3 are
 unsupported. Avoid other mods or tools that change the same callbacks.
 If a connection fails, enter a playable level and use Retry. If necessary
@@ -66,7 +147,7 @@ It also starts EnemySpeed.exe --self-test, which runs offline and exits
 with code 0 on success. A missing or mismatched DLL returns code 3.
 Only use source and binaries from a source you trust. Checksums alone
 cannot identify the publisher.
-</code></pre></details><details><summary>LICENSES.txt</summary><pre><code>Enemy Speed 0.1.0 beta
+</code></pre></details><details><summary>LICENSES.txt</summary><pre><code>Enemy Speed 0.1.3 beta
 Unofficial community project from Tomb Raider Glitch Lab.
 https://MarkSchareina.github.io/tomb-raider-glitch-lab/
 
@@ -86,7 +167,7 @@ open-source license is specified for this release.
 
 namespace {
 HMODULE plugin;
-HWND window, toggle, steam, hud;
+HWND window, toggle, steam, hud, freeze;
 HANDLE process;
 HANDLE mapping;
 HWND target;
@@ -95,7 +176,7 @@ HHOOK notice;
 Keys keys;
 wstring status, ini;
 bool enabled = true, failed, overlay = true;
-LONG speed = 10;
+Rate rate;
 ULONGLONG started, retry;
 int dpi;
 HFONT body, heading, digits, eyebrow;
@@ -122,11 +203,33 @@ void error(const wchar_t* text) {
     message(text);
 }
 bool down(int key) { return (GetAsyncKeyState(key) &amp; 0x8000) != 0; }
-void updateSpeed(int delta) {
-    LONG value = std::clamp(speed+delta,0L,maxRate);
-    if (value == speed) return;
-    speed = value;
-    if (settings) InterlockedExchange(&amp;settings-&gt;speed,speed);
+bool hashDown(DWORD thread) {
+    // Use the game&#x27;s keyboard layout. German has a dedicated #, US uses Shift+3.
+    SHORT key = VkKeyScanExW(L&#x27;#&#x27;,GetKeyboardLayout(thread));
+    if (key == -1 || !down(LOBYTE(key))) return false;
+    int modifiers = (down(VK_SHIFT) ? 1 : 0) | (down(VK_CONTROL) ? 2 : 0) | (down(VK_MENU) ? 4 : 0);
+    return modifiers == HIBYTE(key);
+}
+wstring formatRate(LONG factor) {
+    wchar_t text[32];
+    swprintf_s(text,L&quot;%ld.%ld×&quot;,factor/10,factor%10);
+    return text;
+}
+wstring freezeLabel() {
+    return rate.value ? L&quot;Freeze enemies&quot; : L&quot;Resume at &quot; + formatRate(rate.resumeValue());
+}
+void publishRate() {
+    InterlockedExchange(&amp;settings-&gt;resume,rate.resume);
+    InterlockedExchange(&amp;settings-&gt;speed,rate.value);
+}
+void updateSpeed(Action action) {
+    bool frozen = !rate.value;
+    if (!rate.apply(action)) return;
+    if (settings) publishRate();
+    if (frozen || !rate.value) {
+        SetWindowTextW(freeze,freezeLabel().c_str());
+        InvalidateRect(freeze,nullptr,FALSE);
+    }
     refresh();
 }
 void connect(HWND gameWindow) {
@@ -145,7 +248,7 @@ void connect(HWND gameWindow) {
     started = GetTickCount64();
     InterlockedExchange(&amp;settings-&gt;owner,LONG(GetCurrentProcessId()));
     InterlockedExchange(&amp;settings-&gt;state,Starting);
-    InterlockedExchange(&amp;settings-&gt;speed,speed);
+    publishRate();
     InterlockedExchange(&amp;settings-&gt;hud,overlay);
     InterlockedExchange64(&amp;settings-&gt;beat,started);
     InterlockedExchange(&amp;settings-&gt;enabled,1);
@@ -168,7 +271,7 @@ void poll() {
         return;
     }
     DWORD pid = 0;
-    GetWindowThreadProcessId(target,&amp;pid);
+    DWORD thread = GetWindowThreadProcessId(target,&amp;pid);
     if (WaitForSingleObject(process,0)!=WAIT_TIMEOUT || pid!=GetProcessId(process)) {
         disconnect();
         return message(L&quot;Waiting for Tomb Raider I...&quot;);
@@ -187,21 +290,26 @@ void poll() {
     if (state==AwaitFrame) return message(L&quot;DLL connected   /   Waiting for a TR1 frame&quot;);
     if (state==Conflict) return error(L&quot;Game mismatch. Check build and other mods.&quot;);
     if (state==Restored) return error(L&quot;Session ended. Retry to reconnect.&quot;);
-    message(state==Playing ? L&quot;Active   /   + and − in game&quot; : L&quot;Connected   /   Load a level with enemies&quot;);
+    message(state==Playing ? L&quot;Active   /   In-game controls ready&quot; : L&quot;Connected   /   Load a level with enemies&quot;);
     DWORD foregroundPid = 0;
     GetWindowThreadProcessId(GetForegroundWindow(),&amp;foregroundPid);
     bool focus = state==Playing &amp;&amp; foregroundPid==pid;
-    int delta = keys.poll(focus,focus &amp;&amp; (down(VK_OEM_PLUS)||down(VK_ADD)),
-                          focus &amp;&amp; (down(VK_OEM_MINUS)||down(VK_SUBTRACT)),now);
-    if (delta) updateSpeed(delta);
+    updateSpeed(keys.poll(focus,focus &amp;&amp; (down(VK_OEM_PLUS)||down(VK_ADD)),
+                         focus &amp;&amp; (down(VK_OEM_MINUS)||down(VK_SUBTRACT)),focus &amp;&amp; hashDown(thread),now));
 }
 void save() {
-    static LONG saved = -1;
+    static LONG saved = -1, savedResume = -1;
     static int oldHud = -1;
-    if (saved==speed &amp;&amp; oldHud==int(overlay)) return;
-    bool ok = WritePrivateProfileStringW(L&quot;Settings&quot;,L&quot;Tenths&quot;,std::to_wstring(speed).c_str(),ini.c_str())
-        &amp;&amp; WritePrivateProfileStringW(L&quot;Settings&quot;,L&quot;HUD&quot;,overlay ? L&quot;1&quot;:L&quot;0&quot;,ini.c_str());
-    saved = speed;
+    static ULONGLONG nextSave = 0;
+    if (saved==rate.value &amp;&amp; savedResume==rate.resume &amp;&amp; oldHud==int(overlay)) return;
+    auto now = GetTickCount64();
+    if (keys.direction!=Action::None &amp;&amp; (rate.value || rate.resume) &amp;&amp; now &lt; nextSave) return;
+    nextSave = now + 250;
+    bool ok = (rate.value || WritePrivateProfileStringW(L&quot;Settings&quot;,L&quot;ResumeTenths&quot;,std::to_wstring(rate.resume).c_str(),ini.c_str()))
+        &amp;&amp; WritePrivateProfileStringW(L&quot;Settings&quot;,L&quot;Tenths&quot;,std::to_wstring(rate.value).c_str(),ini.c_str())
+        &amp;&amp; (oldHud==int(overlay) || WritePrivateProfileStringW(L&quot;Settings&quot;,L&quot;HUD&quot;,overlay ? L&quot;1&quot;:L&quot;0&quot;,ini.c_str()));
+    saved = rate.value;
+    savedResume = rate.resume;
     oldHud = overlay;
     SetWindowTextW(window,ok ? L&quot;Enemy Speed  ·  TR1 Remastered&quot; : L&quot;Enemy Speed  ·  Settings not saved&quot;);
 }
@@ -220,7 +328,7 @@ void themeCaption(HWND h) {
     DwmSetWindowAttribute(h,DWMWA_TEXT_COLOR,&amp;ink,sizeof ink);
     DwmSetWindowAttribute(h,DWMWA_BORDER_COLOR,&amp;line,sizeof line);
 }
-enum { Less=101, More, Hud, Steam, Toggle };
+enum { Less=101, More, Hud, Steam, Toggle, Freeze };
 HFONT font(int size, int weight) {
     return CreateFontW(-px(size),0,0,0,weight,FALSE,FALSE,FALSE,DEFAULT_CHARSET,0,0,
                        CLEARTYPE_QUALITY,0,L&quot;Segoe UI&quot;);
@@ -238,7 +346,7 @@ void label(HDC dc, RECT r, HFONT f, COLORREF color, const wchar_t* text, UINT al
     SelectObject(dc,before);
 }
 void paint(HDC dc) {
-    fill(dc,box(0,0,440,374),bg);
+    fill(dc,box(0,0,440,404),bg);
     label(dc,box(26,15,350,21),eyebrow,accent,L&quot;TOMB RAIDER I   /   REMASTERED&quot;);
     label(dc,box(24,36,320,45),heading,ink,L&quot;Enemy Speed&quot;);
     // A small stepped skyline under a setting sun.
@@ -252,11 +360,16 @@ void paint(HDC dc) {
     fill(dc,card,line);
     InflateRect(&amp;card,-1,-1);
     fill(dc,card,panel);
-    wchar_t value[32];
-    swprintf_s(value,L&quot;%ld.%ld×&quot;,speed/10,speed%10);
-    label(dc,box(91,92,258,94),digits,speed ? ink : accent,value,DT_CENTER);
-    label(dc,box(24,192,392,33),body,muted,L&quot;Hold + or − for 0.1× steps.  0.0× freezes enemies.&quot;,DT_CENTER);
-    label(dc,box(26,264,394,36),body,failed ? highlight : enabled ? success : muted,status.c_str());
+    label(dc,box(91,92,258,94),digits,rate.value ? ink : accent,
+          formatRate(rate.resume ? rate.resume : rate.value).c_str(),DT_CENTER);
+    if (rate.resume) {
+        label(dc,box(24,194,392,24),body,accent,L&quot;Enemies frozen at 0.0×&quot;,DT_CENTER);
+        label(dc,box(24,216,392,24),body,muted,L&quot;Set the speed with + or −. Press # to resume.&quot;,DT_CENTER);
+    } else {
+        label(dc,box(24,194,392,24),body,muted,L&quot;Tap + or − for 0.1× steps. Hold to adjust faster.&quot;,DT_CENTER);
+        label(dc,box(24,216,392,24),body,muted,L&quot;Press # to freeze or resume enemies.&quot;,DT_CENTER);
+    }
+    label(dc,box(26,292,394,40),body,failed ? highlight : enabled ? success : muted,status.c_str());
 }
 void paintButton(HDC dc, RECT rect, UINT id, UINT state, const wchar_t* text) {
     bool primary = id==Steam, step = id==Less || id==More;
@@ -266,7 +379,7 @@ void paintButton(HDC dc, RECT rect, UINT id, UINT state, const wchar_t* text) {
         InflateRect(&amp;rect,-1,-1);
     }
     fill(dc,rect,pressed ? highlight : primary ? accent : step ? forest : panel);
-    COLORREF color = primary || pressed ? bg : step ? accent : ink;
+    COLORREF color = primary || pressed ? bg : step || id==Freeze ? accent : ink;
     label(dc,rect,step ? heading : body,color,
           id==Hud ? (overlay ? L&quot;In-game display   ·   ON&quot; : L&quot;In-game display   ·   OFF&quot;) : text,DT_CENTER);
     if (state &amp; ODS_FOCUS) { InflateRect(&amp;rect,-3,-3); DrawFocusRect(dc,&amp;rect); }
@@ -280,8 +393,9 @@ LRESULT CALLBACK events(HWND h,UINT msg,WPARAM w,LPARAM l) {
     case WM_TIMER: poll(); save(); return 0;
     case WM_COMMAND:
         switch (LOWORD(w)) {
-        case More: updateSpeed(1); break;
-        case Less: updateSpeed(-1); break;
+        case More: updateSpeed(Action::Faster); break;
+        case Less: updateSpeed(Action::Slower); break;
+        case Freeze: updateSpeed(Action::ToggleFreeze); break;
         case Hud:
             overlay = !overlay;
             if (settings) InterlockedExchange(&amp;settings-&gt;hud,overlay);
@@ -339,17 +453,56 @@ bool testConnection() {
     release(second,b);
     return ok;
 }
+bool testControls() {
+    using enum Action;
+    Keys k;
+    auto key = [&amp;](ULONGLONG time, char c, bool focused=true) {
+        return k.poll(focused,c==&#x27;+&#x27; || c==&#x27;*&#x27;,c==&#x27;-&#x27; || c==&#x27;*&#x27;,c==&#x27;#&#x27;,time);
+    };
+    if (key(0,&#x27;+&#x27;)!=None || key(1,&#x27; &#x27;)!=None || key(2,&#x27;+&#x27;)!=Faster ||
+        key(451,&#x27;+&#x27;)!=None || key(452,&#x27;+&#x27;)!=Faster || key(571,&#x27;+&#x27;)!=None ||
+        key(572,&#x27;+&#x27;)!=Faster || key(573,&#x27; &#x27;,false)!=None || key(574,&#x27;-&#x27;)!=None ||
+        key(575,&#x27; &#x27;)!=None || key(576,&#x27;-&#x27;)!=Slower || key(577,&#x27;*&#x27;)!=None ||
+        key(578,&#x27;+&#x27;)!=None || key(579,&#x27; &#x27;)!=None) return false;
+    Rate r{15};
+    if (!r.apply(key(600,&#x27;#&#x27;)) || r.value || r.resume!=15 ||
+        r.apply(key(2400,&#x27;#&#x27;)) || r.apply(key(2410,&#x27;+&#x27;)) || r.apply(key(2420,&#x27; &#x27;)) ||
+        r.apply(key(2430,&#x27;#&#x27;,false)) || r.apply(key(2440,&#x27;#&#x27;)) || r.apply(key(2450,&#x27; &#x27;)) ||
+        !r.apply(key(2460,&#x27;#&#x27;)) || r.value!=15) return false;
+    if (!r.apply(ToggleFreeze) || !r.apply(Faster) || r.value || r.resume!=16 ||
+        !r.apply(Slower) || !r.apply(Slower) || r.value || r.resume!=14 ||
+        !r.apply(ToggleFreeze) || r.value!=14 || r.resume || !r.apply(Faster) || r.value!=15) return false;
+    r = {maxRate};
+    if (r.apply(Faster) || !r.apply(ToggleFreeze) || r.apply(Faster) || r.value ||
+        r.resume!=maxRate || !r.apply(ToggleFreeze) || r.value!=maxRate || r.resume) return false;
+    r = {1};
+    if (!r.apply(ToggleFreeze) || r.apply(Slower) || r.value || r.resume!=1 ||
+        !r.apply(ToggleFreeze) || r.value!=1 || !r.apply(Slower) || r.value ||
+        r.apply(Slower) || !r.apply(Faster) || r.value!=1 ||
+        !r.apply(Slower) || !r.apply(Faster) || r.value!=1) return false;
+    for (int period : {20,31,32}) {
+        r = {};
+        key(0,&#x27; &#x27;);
+        for (int t=0;t&lt;=5000 &amp;&amp; r.value&lt;100;t+=period) r.apply(key(t,&#x27;+&#x27;));
+        if (r.value!=100 || key(5010,&#x27; &#x27;)!=None || key(5020,&#x27;-&#x27;)!=Slower ||
+            key(5400,&#x27;-&#x27;)!=None || key(5410,&#x27; &#x27;)!=None) return false;
+        for (int t=5500;t&lt;=10500 &amp;&amp; r.value&gt;10;t+=period) r.apply(key(t,&#x27;-&#x27;));
+        if (r.value!=10 || key(10510,&#x27; &#x27;)!=None) return false;
+        if (!r.apply(key(10600,&#x27;#&#x27;)) || key(10650,&#x27; &#x27;)!=None) return false;
+        for (int t=10700;t&lt;=15700 &amp;&amp; r.resume&lt;100;t+=period) {
+            r.apply(key(t,&#x27;+&#x27;));
+            if (r.value) return false;
+        }
+        if (r.resume!=100 || key(15800,&#x27; &#x27;)!=None || !r.apply(key(15900,&#x27;#&#x27;)) ||
+            r.value!=100 || r.resume) return false;
+    }
+    return true;
+}
 bool tests() {
     auto check = reinterpret_cast&lt;BOOL(*)()&gt;(uintptr_t(GetProcAddress(plugin,&quot;OfflineCheck&quot;)));
     Session s{100,Starting,10,1,1,1};
-    Keys k;
     return testConnection() &amp;&amp; check &amp;&amp; check() &amp;&amp; current(&amp;s,1099) &amp;&amp; !current(&amp;s,1100) &amp;&amp; !current(&amp;s,99)
-        &amp;&amp; !k.poll(true,true,false,0) &amp;&amp; !k.poll(true,false,false,1)
-        &amp;&amp; k.poll(true,true,false,2)==1 &amp;&amp; !k.poll(true,true,false,501)
-        &amp;&amp; k.poll(true,true,false,502)==1 &amp;&amp; !k.poll(true,true,false,801)
-        &amp;&amp; k.poll(true,true,false,802)==1 &amp;&amp; !k.poll(false,false,false,803)
-        &amp;&amp; !k.poll(true,false,true,804) &amp;&amp; !k.poll(true,false,false,805)
-        &amp;&amp; k.poll(true,false,true,806)==-1 &amp;&amp; !k.poll(true,true,true,807);
+        &amp;&amp; testControls();
 }
 } // namespace
 
@@ -375,7 +528,9 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int show) {
     dpi = GetDpiForSystem();
     ini = sibling(pathOf(),L&quot;EnemySpeed.ini&quot;);
     auto saved = GetPrivateProfileIntW(L&quot;Settings&quot;,L&quot;Tenths&quot;,10,ini.c_str());
-    speed = saved &lt;= UINT(maxRate) ? LONG(saved) : 10;
+    rate.value = saved &lt;= UINT(maxRate) ? LONG(saved) : 10;
+    auto resume = GetPrivateProfileIntW(L&quot;Settings&quot;,L&quot;ResumeTenths&quot;,0,ini.c_str());
+    rate.resume = !rate.value &amp;&amp; resume &lt;= UINT(maxRate) ? LONG(resume) : 0;
     overlay = GetPrivateProfileIntW(L&quot;Settings&quot;,L&quot;HUD&quot;,1,ini.c_str())!=0;
     body=font(15,500); heading=font(32,700); digits=font(46,600); eyebrow=font(12,700);
     WNDCLASSEXW cls{};
@@ -391,7 +546,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int show) {
     cls.hIcon=icon(SM_CXICON);
     cls.hIconSm=icon(SM_CXSMICON);
     if (!RegisterClassExW(&amp;cls)) return 6;
-    auto r=box(0,0,440,374);
+    auto r=box(0,0,440,404);
     DWORD style=WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX|WS_CLIPCHILDREN;
     AdjustWindowRect(&amp;r,style,FALSE);
     window=CreateWindowW(cls.lpszClassName,L&quot;Enemy Speed&quot;,style,CW_USEDEFAULT,CW_USEDEFAULT,
@@ -400,9 +555,10 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int show) {
     themeCaption(window);
     button(Less,40,114,52,52,L&quot;−&quot;);
     button(More,348,114,52,52,L&quot;+&quot;);
-    hud=button(Hud,24,232,392,32,L&quot;In-game display&quot;);
-    steam=button(Steam,24,304,193,44,L&quot;Launch on Steam&quot;);
-    toggle=button(Toggle,227,304,189,44,L&quot;Disable mod&quot;);
+    freeze=button(Freeze,24,252,193,40,freezeLabel().c_str());
+    hud=button(Hud,227,252,189,40,L&quot;In-game display&quot;);
+    steam=button(Steam,24,336,193,44,L&quot;Launch on Steam&quot;);
+    toggle=button(Toggle,227,336,189,44,L&quot;Disable mod&quot;);
     save();
     if (!SetTimer(window,1,20,nullptr)) return 8;
     ShowWindow(window,show);
@@ -430,6 +586,7 @@ DWORD frameThread;
 LONG owner;
 bool busy;
 int rate = -1;
+int resumeSpeed = 0;
 ULONGLONG showUntil;
 LARGE_INTEGER frequency;
 template&lt;class T&gt; T&amp; at(Address a) { return *reinterpret_cast&lt;T*&gt;(a); }
@@ -467,7 +624,7 @@ Level activeLevel() {
 }
 struct Actor {
     Address ai;
-    short room, queue, health, state;
+    short room, queue, health, state, activity;
     bool operator==(const Actor&amp;) const = default;
 };
 struct Fraction {
@@ -484,14 +641,29 @@ Fraction fractions[32768];
 bool validLease() {
     return current(settings) &amp;&amp; read(settings-&gt;owner) == owner;
 }
+bool challengeEnemy(short id) {
+    // TriggerEnemiesForRoom (0x4fa4c) links extra enemies into the active
+    // list with bit 0 set. The normal status bits can remain zero. Match
+    // the item number across trigger rooms, since the actor can move away.
+    // AddRoomEnemyTrigger (0x506f1) stores up to 16 IDs after each count.
+    for (int room = 0; room &lt; 256; ++room) {
+        Address row = game + 0x121bd0 + room*0x22;
+        int count = word(row);
+        if (count &lt; 0 || count &gt; 16) return false;
+        for (int i = 0; i &lt; count; ++i)
+            if (word(row+2+2*i) == id) return true;
+    }
+    return false;
+}
 Actor inspectActor(short id, int n, Address wrapper) {
     if (!validLease() || read(settings-&gt;speed) != rate || slot(n) != wrapper ||
         !loaded(n) || !level.items || activeLevel() != level) return {};
     Address item = level.items + id*0xe50;
-    if (word(item+0x10) != n || word(item+0x26) &lt;= 0 || (word(item+0x1e4)&amp;7) != 3)
-        return {};
+    if (word(item+0x10) != n || word(item+0x26) &lt;= 0) return {};
+    short activity = word(item+0x1e4)&amp;7;
+    if (activity != 3 &amp;&amp; !(activity == 1 &amp;&amp; challengeEnemy(id))) return {};
     return {at&lt;Address&gt;(item+0x50),word(item+0x1c),word(game+0x12629c),
-            word(level.lara+0x26),word(level.lara+0x12)};
+            word(level.lara+0x26),word(level.lara+0x12),activity};
 }
 Actor sample(short id, int n, Address wrapper) {
     __try { return inspectActor(id,n,wrapper); }
@@ -570,10 +742,11 @@ State bindActors() {
             return Conflict;
         reset = true;
     }
-    if (reset) {
-        memset(fractions,0,sizeof fractions);
-        showUntil = GetTickCount64()+1800;
-    }
+    if (reset) memset(fractions,0,sizeof fractions);
+    int pending = speed ? 0 : read(settings-&gt;resume);
+    if (pending &lt; 0 || pending &gt; maxRate) pending = 0;
+    if (reset || pending != resumeSpeed) showUntil = GetTickCount64()+1800;
+    resumeSpeed = pending;
     level = next;
     rate = speed;
     return any ? Playing : Waiting;
@@ -591,7 +764,7 @@ void present() {
     if (mapped &amp;&amp; validLease() &amp;&amp; ptr(0x420d70) == exe+0x38f400) {
         status = bindActors();
         if (status == Playing &amp;&amp; read(settings-&gt;hud) &amp;&amp; GetTickCount64() &lt; showUntil)
-            drawSpeed(at&lt;HDC&gt;(exe+0xc6ab880),rate);
+            drawSpeed(at&lt;HDC&gt;(exe+0xc6ab880),rate,resumeSpeed);
     }
     if (status == Restored || status == Conflict) {
         if (mapped &amp;&amp; !restoreActors()) status = Conflict;
@@ -622,7 +795,9 @@ bool validate() {
     if (imageSize(exe)!=0xc973000 || imageSize(game)!=0x507000 ||
         ptr(0x420d70)!=exe+0x38f400 || frameSlot()!=exe+0xf690 ||
         !sameCode(a,exe,0xf690) || !sameCode(a,exe,0xf814,32) ||
-        !sameCode(b,game,0x54e6e) || !sameCode(b,game,0x6436d,6)) return false;
+        !sameCode(b,game,0x54e6e) || !sameCode(b,game,0x6436d,6) ||
+        !sameCode(b,game,0x4fa4c,30) || !sameCode(b,game,0x4fb26,38) ||
+        !sameCode(b,game,0x506f1,40)) return false;
     for (auto e : entries) if (!sameCode(b,game,e.offset)) return false;
     return true;
 }
@@ -685,11 +860,11 @@ extern &quot;C&quot; __declspec(dllexport) BOOL OfflineCheck() {
     for (auto e : entries) ok &amp;= slot(e.n)==Address(e.wrapper);
     QueryPerformanceFrequency(&amp;frequency);
     owner = 1;
-    Address bat = items+0xe50;
-    at&lt;short&gt;(bat+0x10) = 8;
-    at&lt;short&gt;(bat+0x26) = 6;
-    at&lt;short&gt;(bat+0x1e4) = 3;
-    at&lt;Address&gt;(bat+0x50) = game;
+    Address bear = items+0xe50;
+    at&lt;short&gt;(bear+0x10) = 8;
+    at&lt;short&gt;(bear+0x26) = 6;
+    at&lt;short&gt;(bear+0x1e4) = 3;
+    at&lt;Address&gt;(bear+0x50) = game;
     static int calls;
     calls = 0;
     auto run = [&amp;](LONG speed, Control action) {
@@ -701,7 +876,20 @@ extern &quot;C&quot; __declspec(dllexport) BOOL OfflineCheck() {
     auto count = [](short){ ++calls; };
     run(0,count);
     ok &amp;= calls==0;
+    char text[32];
+    for (int pending : {15,25,24,1,99999}) {
+        s.resume = pending;
+        showUntil = 0;
+        run(0,count);
+        ok &amp;= calls==0 &amp;&amp; rate==0 &amp;&amp; resumeSpeed==pending &amp;&amp; showUntil&gt;0;
+    }
+    formatHud(text,rate,resumeSpeed);
+    ok &amp;= !strcmp(text,&quot;FROZEN \xb7 RESUME AT 9999.9x&quot;);
     run(15,count);
+    ok &amp;= resumeSpeed==0;
+    formatHud(text,rate,resumeSpeed);
+    ok &amp;= !strcmp(text,&quot;ENEMY SPEED 1.5x&quot;);
+    s.resume = 0;
     run(15,count);
     ok &amp;= calls==3;
     run(44,[](short) { ++calls; --at&lt;short&gt;(level.lara+0x26); });
@@ -712,9 +900,62 @@ extern &quot;C&quot; __declspec(dllexport) BOOL OfflineCheck() {
     run(0,count);
     ok &amp;= calls==6;
     s.enabled = 1;
-    at&lt;short&gt;(bat+0x26) = 0;
+    at&lt;short&gt;(bear+0x26) = 0;
     run(0,count);
     ok &amp;= calls==7;
+    // LEVEL3A Challenge Mode. The water crocodile has left its trigger room.
+    Address room24 = game+0x121bd0+24*0x22, room1 = game+0x121bd0+0x22;
+    at&lt;short&gt;(room24) = 2;
+    at&lt;short&gt;(room24+2) = 64;
+    at&lt;short&gt;(room24+4) = 75;
+    at&lt;short&gt;(room1) = 1;
+    at&lt;short&gt;(room1+2) = 68;
+    struct Example { short id, object, room; };
+    const Example extras[] = {{64,11,23},{68,12,1},{75,9,24}};
+    for (auto e : extras) {
+        Address actor = items+e.id*0xe50;
+        at&lt;short&gt;(actor+0x10) = e.object;
+        at&lt;short&gt;(actor+0x1c) = e.room;
+        at&lt;short&gt;(actor+0x26) = 2;
+        at&lt;Address&gt;(actor+0x50) = game;
+        at&lt;short&gt;(actor+0x1e4) = 1;
+        auto update = [&amp;](int speed, Control action) {
+            s.speed = speed;
+            s.beat = GetTickCount64();
+            ok &amp;= bindActors()==Playing;
+            advance(e.id,e.object,slot(e.object),action);
+        };
+        calls = 0;
+        update(0,count);
+        ok &amp;= calls==0;
+        update(15,count);
+        update(15,count);
+        ok &amp;= calls==3;
+        update(44,[](short id) {
+            ++calls;
+            at&lt;short&gt;(level.items+id*0xe50+0x1e4) = 3;
+        });
+        ok &amp;= calls==4;
+        for (short flag : {short(0),short(5),short(7)}) {
+            at&lt;short&gt;(actor+0x1e4) = flag;
+            update(0,count);
+        }
+        ok &amp;= calls==7;
+        at&lt;short&gt;(actor+0x1e4) = 1;
+        at&lt;Address&gt;(actor+0x50) = 0;
+        update(0,count);
+        ok &amp;= calls==8;
+    }
+    at&lt;short&gt;(bear+0x26) = 6;
+    at&lt;short&gt;(bear+0x1e4) = 1;
+    calls = 0;
+    run(0,count);
+    ok &amp;= calls==1; // Unlisted status-1 actors still get the normal update.
+    at&lt;short&gt;(room1) = 17;
+    ok &amp;= !challengeEnemy(68);
+    at&lt;short&gt;(room1) = 0;
+    at&lt;short&gt;(room24) = 0;
+    ok &amp;= !challengeEnemy(75);
     at&lt;short&gt;(items+0x26) = 0;
     ok &amp;= bindActors()==Waiting;
     for (auto e : entries) ok &amp;= slot(e.n)==game+e.offset;
@@ -744,6 +985,7 @@ enum State : LONG { Starting, Waiting, Playing, Restored, Conflict, AwaitFrame }
 struct Session {
     volatile LONG64 beat;
     volatile LONG state, speed, hud, enabled, owner;
+    volatile LONG resume = 0; // HUD only. The active speed stays zero during edits.
 };
 static_assert(sizeof(void*) == 8 &amp;&amp; sizeof(Session) == 32);
 
@@ -815,30 +1057,72 @@ inline bool supported(const wstring&amp; path) {
     return File(path).matches(exeHash) &amp;&amp; File(sibling(path, L&quot;1\\tomb1.dll&quot;)).matches(gameHash);
 }
 
-struct Keys {
-    int direction = 0;
-    ULONGLONG next = 0;
-    bool blocked = true;
-    int poll(bool focused, bool plus, bool minus, ULONGLONG now) {
-        if (!focused || plus == minus) {
-            blocked = !focused || plus;
-            direction = 0;
-            return 0;
+enum class Action { None, Faster, Slower, ToggleFreeze };
+
+struct Rate {
+    LONG value = 10;
+    LONG resume = 0; // Nonzero only for a shortcut/button freeze, not manual 0.0x.
+    LONG resumeValue() const { return resume ? resume : 1; }
+    bool apply(Action action) {
+        if (action == Action::None) return false;
+        if (action == Action::ToggleFreeze) {
+            LONG previous = value;
+            value = previous ? 0 : resumeValue();
+            resume = previous;
+            return true;
         }
-        if (blocked) return 0;
-        int d = plus ? 1 : -1;
-        if (direction == d &amp;&amp; now &lt; next) return 0;
-        next = now + (direction == d ? 300 : 500);
-        return direction = d;
+        // Resume always applies a positive speed. Manual 0.0x remains available.
+        LONG&amp; target = resume ? resume : value;
+        LONG adjusted = std::clamp(target + (action == Action::Faster ? 1 : -1),resume ? 1L : 0L,maxRate);
+        if (adjusted == target) return false;
+        target = adjusted;
+        return true;
+    }
+};
+
+struct Keys {
+    Action direction = Action::None;
+    ULONGLONG start = 0, next = 0;
+    bool blocked = true;
+    Action poll(bool focused, bool plus, bool minus, bool hash, ULONGLONG now) {
+        if (!focused || (!plus &amp;&amp; !minus &amp;&amp; !hash)) {
+            blocked = !focused;
+            direction = Action::None;
+            return Action::None;
+        }
+        if (blocked) return Action::None;
+        if (hash || (plus &amp;&amp; minus)) {
+            blocked = true; // Require release after freeze or conflicting input.
+            direction = Action::None;
+            return hash ? Action::ToggleFreeze : Action::None;
+        }
+        auto action = plus ? Action::Faster : Action::Slower;
+        if (direction != action) {
+            start = now;
+            next = now + 450;
+            return direction = action;
+        }
+        if (now &lt; next) return Action::None;
+        auto held = now - start;
+        // Keep the cadence across timer jitter without replaying missed steps.
+        next = std::max(now+1,next + (held &lt; 1000 ? 120 : held &lt; 2000 ? 60 : 30));
+        return action;
     }
 };
 </code></pre></details><details><summary>hud.h</summary><pre><code>#pragma once
 #include &lt;gl/GL.h&gt;
 
-static void drawSpeed(HDC dc, int speed) {
+static int formatHud(char (&amp;text)[32], int speed, int resume) {
+    bool frozen = !speed &amp;&amp; resume &gt; 0;
+    int value = frozen ? resume : speed;
+    const char* prefix = frozen ? &quot;FROZEN \xb7 RESUME AT &quot; : &quot;ENEMY SPEED &quot;;
+    return sprintf_s(text, &quot;%s%d.%dx&quot;, prefix, value/10, value%10);
+}
+
+static void drawSpeed(HDC dc, int speed, int resume) {
     RECT r{};
     if (!dc || wglGetCurrentDC() != dc || !GetClientRect(WindowFromDC(dc), &amp;r)) return;
-    constexpr char alphabet[] = &quot;ENMYSPDx.0123456789&quot;;
+    constexpr char alphabet[] = &quot;ENMYSPDx.0123456789FROZUAT\xb7&quot;;
     constexpr unsigned char glyphs[][7] = {
         {31,16,16,30,16,16,31},{17,25,25,21,19,19,17},{17,27,21,21,17,17,17},
         {17,17,10,4,4,4,4},{15,16,16,14,1,1,30},{30,17,17,30,16,16,16},
@@ -846,10 +1130,14 @@ static void drawSpeed(HDC dc, int speed) {
         {14,17,19,21,25,17,14},{4,12,4,4,4,4,14},{14,17,1,2,4,8,31},
         {30,1,1,14,1,1,30},{2,6,10,18,31,2,2},{31,16,16,30,1,1,30},
         {14,16,16,30,17,17,14},{31,1,2,4,8,8,8},{14,17,17,14,17,17,14},
-        {14,17,17,15,1,1,14}
+        {14,17,17,15,1,1,14},
+        {31,16,16,30,16,16,16},{30,17,17,30,20,18,17},{14,17,17,17,17,17,14},
+        {31,1,2,4,8,16,31},{17,17,17,17,17,17,14},{14,17,17,31,17,17,17},
+        {31,4,4,4,4,4,4},{0,0,0,4,0,0,0}
     };
+    static_assert(ARRAYSIZE(glyphs) == sizeof(alphabet)-1);
     char text[32];
-    int width = 10 + 6 * sprintf_s(text, &quot;ENEMY SPEED %d.%dx&quot;, speed/10, speed%10);
+    int width = 10 + 6 * formatHud(text,speed,resume);
     if (r.right &lt; width || r.bottom &lt; 64) return;
     int scale = std::min(r.right / width, std::max(1L, (r.bottom + 200) / 400));
     int x = (r.right - width * scale) / 2, y = r.bottom * 88 / 100;
@@ -882,7 +1170,8 @@ static void drawSpeed(HDC dc, int speed) {
         fill(0,0,width,15);
         glClearColor(.9f,.93f,.95f,1);
         for (int i = 0; text[i]; i++) {
-            if (i == 12) glClearColor(1,.65f,.14f,1);
+            if (text[i] &gt;= &#x27;0&#x27; &amp;&amp; text[i] &lt;= &#x27;9&#x27; &amp;&amp; i &amp;&amp; text[i-1]==&#x27; &#x27;)
+                glClearColor(1,.65f,.14f,1);
             auto letter = strchr(alphabet, text[i]);
             if (!letter) continue;
             for (int row = 0; row &lt; 7; row++) {
@@ -931,5 +1220,6 @@ exit /b 0
 popd
 exit /b 1
 </code></pre></details><details><summary>EnemySpeed.rc</summary><pre><code>101 ICON &quot;EnemySpeed.ico&quot;
-</code></pre></details></section></main>
+</code></pre></details>
+</section></main>
 <footer class="wrap"><span>Tomb Raider Glitch Lab · 2026</span><span>Each guide distinguishes verified results from pending work.</span></footer></body></html>
