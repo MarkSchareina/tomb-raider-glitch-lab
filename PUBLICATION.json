@@ -863,6 +863,37 @@
           "sha256": "ade8e7fb7ff8f41b30dd9f3e815225644d285ae8effc660a9159c267affaa8e1"
         }
       ]
+    },
+    {
+      "source_commit": "fae39b063f8151323286a125067afbcf6ec9093b",
+      "scope": "Add the edited Lost Valley gameplay clip, poster, launcher preview and links to the Enemy Speed guide.",
+      "files": [
+        {
+          "path": "docs/mods/index.html",
+          "bytes": 8432,
+          "sha256": "81bb4c749e97b13c8b01248d43172cb614380612ad19269d06f8076f188778de"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 60072,
+          "sha256": "a77615186a8f292332405bb7cf1f49d30debaf7a375b9364a28ae8a32f81abe1"
+        },
+        {
+          "path": "docs/mods/enemy-speed/lost-valley.mp4",
+          "bytes": 11576808,
+          "sha256": "6ca1609355953dbb933d84a89c346f23f869f11babf9e491220094f0f0b991a6"
+        },
+        {
+          "path": "docs/mods/enemy-speed/lost-valley.jpg",
+          "bytes": 205783,
+          "sha256": "ad7e788287db9d24262c9687188d215b4da11227ff5b4c06cbaf661b4f829723"
+        },
+        {
+          "path": "docs/mods/enemy-speed/launcher-0.1.3.png",
+          "bytes": 21946,
+          "sha256": "c3d1d116f1e5886e7d7ceb0d13d3a979867c7152f086f236aa3f7aa177dadda7"
+        }
+      ]
     }
   ]
 }
