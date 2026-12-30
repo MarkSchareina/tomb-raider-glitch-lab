@@ -780,6 +780,37 @@
           "sha256": "0d0a6dc509754977da15d52c7d5ed13103391768882d820b82bb18fd97554285"
         }
       ]
+    },
+    {
+      "source_commit": "01e3b2d6610194500fede43e1f6119215db95d56",
+      "scope": "Refresh Enemy Speed launcher colors, embedded icon, source and checksums. The game DLL is unchanged.",
+      "files": [
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.0-beta-source.zip",
+          "bytes": 31741,
+          "sha256": "dfabb0959ecb267b5134c81b81fbe688553a06650d0429b41cb010c2fbea3883"
+        },
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.0-beta-win64.zip",
+          "bytes": 200579,
+          "sha256": "b5f42fd4f76c5d3d5a035fdaca38ef360169ef14ce5000493fdf16eb62d9e51d"
+        },
+        {
+          "path": "docs/mods/enemy-speed/checksums.txt",
+          "bytes": 686,
+          "sha256": "4db4bfe3d3da321b8e3f33fb134d7f3a1702b9ea8111b6cbe469287645db768d"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 43714,
+          "sha256": "6a4741d6265b1311b60431d685ed98b8730a5bb847fa26a151391e9ba01b2ab4"
+        },
+        {
+          "path": "docs/mods/index.html",
+          "bytes": 5969,
+          "sha256": "319dca1b72f8438698c7b4d8ad1232da73ed42da349ee37c120a5546f8ed6593"
+        }
+      ]
     }
   ]
 }

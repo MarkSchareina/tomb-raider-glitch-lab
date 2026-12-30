@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Version 0.1.0 beta · Tomb Raider I Remastered · C++20"><title>Enemy Speed source · Tomb Raider Glitch Lab</title><link rel="stylesheet" href="../../assets/site.css"></head>
 <body><a class="skip" href="#content">Skip to content</a><header class="wrap"><a class="brand" href="../../index.html">TOMB RAIDER <span>GLITCH LAB</span></a><nav aria-label="Main navigation"><a href="../../index.html">Home</a> · <a href="../../research/index.html">All cases</a> · <a href="../../glitches/index.html">Glitches</a> · <a href="../../games/index.html">Games</a> · <a href="../../technical/index.html">Technical</a> · <a href="../index.html">Mods</a></nav></header>
-<main id="content" class="wrap"><section class="compact-hero"><p class="eyebrow">Remastered · Reproduce & understand</p><h1>Enemy Speed source</h1><p class="lead">Version 0.1.0 beta · Tomb Raider I Remastered · C++20</p></section><p><a href="../index.html">← Mods and checksums</a> · <a download href="EnemySpeed-0.1.0-beta-source.zip">Download source ZIP</a></p><p>These files come directly from the source archive. To build on Windows, extract the ZIP, install the Visual Studio x64 C++ tools and Windows SDK, then run <code>build.cmd</code>. The build runs offline checks automatically.</p><section><h2>Files</h2><details open><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.0 beta
+<main id="content" class="wrap"><section class="compact-hero"><p class="eyebrow">Remastered · Reproduce & understand</p><h1>Enemy Speed source</h1><p class="lead">Version 0.1.0 beta · Tomb Raider I Remastered · C++20</p></section><p><a href="../index.html">← Mods and checksums</a> · <a download href="EnemySpeed-0.1.0-beta-source.zip">Download source ZIP</a></p><p>These files come directly from the source archive. To build on Windows, extract the ZIP, install the Visual Studio x64 C++ tools and Windows SDK, then run <code>build.cmd</code>. The build runs offline checks automatically.</p><section><h2>Files</h2><p>The source ZIP also includes <code>EnemySpeed.ico</code>, the Windows icon embedded in the launcher.</p><details open><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.0 beta
 Windows 10 (1607+) or 11, x64   |   Steam build 25209630 only
 
 Unofficial, unsigned single-player mod. The native port has been checked
@@ -81,6 +81,8 @@ open-source license is specified for this release.
 </code></pre></details><details><summary>launcher.cpp</summary><pre><code>#include &quot;common.h&quot;
 #include &quot;dll_digest.h&quot;
 #include &lt;shellapi.h&gt;
+#include &lt;dwmapi.h&gt;
+#pragma comment(lib, &quot;dwmapi.lib&quot;)
 
 namespace {
 HMODULE plugin;
@@ -96,7 +98,7 @@ bool enabled = true, failed, overlay = true;
 LONG speed = 10;
 ULONGLONG started, retry;
 int dpi;
-HFONT body, heading, digits, small;
+HFONT body, heading, digits, eyebrow;
 int px(int n) { return MulDiv(n,dpi,96); }
 void refresh() { InvalidateRect(window,nullptr,FALSE); }
 void message(const wchar_t* text) {
@@ -204,8 +206,20 @@ void save() {
     SetWindowTextW(window,ok ? L&quot;Enemy Speed  ·  TR1 Remastered&quot; : L&quot;Enemy Speed  ·  Settings not saved&quot;);
 }
 
-constexpr COLORREF bg=RGB(13,24,32), panel=RGB(23,40,49), mint=RGB(99,225,199),
-                   gold=RGB(255,191,98), white=RGB(242,246,244), soft=RGB(171,194,201);
+// Glitch Lab palette from lab/docs/assets/site.css, including the status badges.
+constexpr COLORREF bg=RGB(0x17,0x1a,0x18), panel=RGB(0x22,0x27,0x22),
+                   ink=RGB(0xf4,0xed,0xda), muted=RGB(0xb8,0xbd,0xaf),
+                   accent=RGB(0xe4,0xaf,0x61), line=RGB(0x42,0x48,0x3e),
+                   forest=RGB(0x30,0x3b,0x32), stone=RGB(0x70,0x63,0x48),
+                   success=RGB(0xb9,0xf0,0xd0), highlight=RGB(0xff,0xdb,0x9c);
+void themeCaption(HWND h) {
+    // Older versions of Windows retain their system caption colors.
+    const BOOL dark = TRUE;
+    DwmSetWindowAttribute(h,DWMWA_USE_IMMERSIVE_DARK_MODE,&amp;dark,sizeof dark);
+    DwmSetWindowAttribute(h,DWMWA_CAPTION_COLOR,&amp;bg,sizeof bg);
+    DwmSetWindowAttribute(h,DWMWA_TEXT_COLOR,&amp;ink,sizeof ink);
+    DwmSetWindowAttribute(h,DWMWA_BORDER_COLOR,&amp;line,sizeof line);
+}
 enum { Less=101, More, Hud, Steam, Toggle };
 HFONT font(int size, int weight) {
     return CreateFontW(-px(size),0,0,0,weight,FALSE,FALSE,FALSE,DEFAULT_CHARSET,0,0,
@@ -225,23 +239,37 @@ void label(HDC dc, RECT r, HFONT f, COLORREF color, const wchar_t* text, UINT al
 }
 void paint(HDC dc) {
     fill(dc,box(0,0,440,374),bg);
-    label(dc,box(26,15,350,21),small,mint,L&quot;TOMB RAIDER I   /   REMASTERED&quot;);
-    label(dc,box(24,36,320,45),heading,white,L&quot;Enemy Speed&quot;);
+    label(dc,box(26,15,350,21),eyebrow,accent,L&quot;TOMB RAIDER I   /   REMASTERED&quot;);
+    label(dc,box(24,36,320,45),heading,ink,L&quot;Enemy Speed&quot;);
     // A small stepped skyline under a setting sun.
     SelectObject(dc,GetStockObject(NULL_PEN));
     SelectObject(dc,GetStockObject(DC_BRUSH));
-    SetDCBrushColor(dc,gold);
-    Ellipse(dc,px(352),px(20),px(398),px(66));
-    for (int i=0;i&lt;6;i++) {
-        fill(dc,box(350-10*i,43+6*i,17+20*i,7),RGB(43,111,113));
-        fill(dc,box(388-8*i,49+5*i,10+16*i,6),RGB(23,65,75));
-    }
-    fill(dc,box(24,92,392,96),panel);
+    SetDCBrushColor(dc,accent);
+    Ellipse(dc,px(330),px(20),px(376),px(66));
+    for (int i=0;i&lt;6;i++) fill(dc,box(328-10*i,43+6*i,17+20*i,7),stone);
+    for (int i=0;i&lt;6;i++) fill(dc,box(366-8*i,49+5*i,10+16*i,6),forest);
+    auto card=box(24,92,392,96);
+    fill(dc,card,line);
+    InflateRect(&amp;card,-1,-1);
+    fill(dc,card,panel);
     wchar_t value[32];
     swprintf_s(value,L&quot;%ld.%ld×&quot;,speed/10,speed%10);
-    label(dc,box(91,92,258,94),digits,speed ? white : gold,value,DT_CENTER);
-    label(dc,box(24,192,392,33),body,soft,L&quot;Hold + or − for 0.1× steps.  0.0× freezes enemies.&quot;,DT_CENTER);
-    label(dc,box(26,264,394,36),body,failed ? gold : mint,status.c_str());
+    label(dc,box(91,92,258,94),digits,speed ? ink : accent,value,DT_CENTER);
+    label(dc,box(24,192,392,33),body,muted,L&quot;Hold + or − for 0.1× steps.  0.0× freezes enemies.&quot;,DT_CENTER);
+    label(dc,box(26,264,394,36),body,failed ? highlight : enabled ? success : muted,status.c_str());
+}
+void paintButton(HDC dc, RECT rect, UINT id, UINT state, const wchar_t* text) {
+    bool primary = id==Steam, step = id==Less || id==More;
+    bool pressed = (state &amp; ODS_SELECTED)!=0;
+    if (!primary &amp;&amp; !pressed) {
+        fill(dc,rect,line);
+        InflateRect(&amp;rect,-1,-1);
+    }
+    fill(dc,rect,pressed ? highlight : primary ? accent : step ? forest : panel);
+    COLORREF color = primary || pressed ? bg : step ? accent : ink;
+    label(dc,rect,step ? heading : body,color,
+          id==Hud ? (overlay ? L&quot;In-game display   ·   ON&quot; : L&quot;In-game display   ·   OFF&quot;) : text,DT_CENTER);
+    if (state &amp; ODS_FOCUS) { InflateRect(&amp;rect,-3,-3); DrawFocusRect(dc,&amp;rect); }
 }
 HWND button(int id,int x,int y,int w,int h,const wchar_t* title) {
     return CreateWindowW(L&quot;BUTTON&quot;,title,WS_CHILD|WS_TABSTOP|WS_VISIBLE|BS_OWNERDRAW,
@@ -274,15 +302,9 @@ LRESULT CALLBACK events(HWND h,UINT msg,WPARAM w,LPARAM l) {
         return 0;
     case WM_DRAWITEM: {
         auto&amp; b = *reinterpret_cast&lt;DRAWITEMSTRUCT*&gt;(l);
-        bool main = b.CtlID==Steam;
-        bool step = b.CtlID==Less || b.CtlID==More;
-        auto rect = b.rcItem;
         wchar_t text[64];
         GetWindowTextW(b.hwndItem,text,64);
-        fill(b.hDC,rect,(b.itemState &amp; ODS_SELECTED) ? gold : main ? mint : RGB(36,59,68));
-        label(b.hDC,rect,step ? heading : body,main || (b.itemState&amp;ODS_SELECTED) ? bg : white,
-              b.CtlID==Hud ? (overlay ? L&quot;In-game display   ·   ON&quot; : L&quot;In-game display   ·   OFF&quot;) : text,DT_CENTER);
-        if (b.itemState &amp; ODS_FOCUS) { InflateRect(&amp;rect,-3,-3); DrawFocusRect(b.hDC,&amp;rect); }
+        paintButton(b.hDC,b.rcItem,b.CtlID,b.itemState,text);
         return TRUE;
     }
     case WM_PAINT: {
@@ -355,19 +377,27 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,PWSTR args,int show) {
     auto saved = GetPrivateProfileIntW(L&quot;Settings&quot;,L&quot;Tenths&quot;,10,ini.c_str());
     speed = saved &lt;= UINT(maxRate) ? LONG(saved) : 10;
     overlay = GetPrivateProfileIntW(L&quot;Settings&quot;,L&quot;HUD&quot;,1,ini.c_str())!=0;
-    body=font(15,500); heading=font(32,700); digits=font(46,600); small=font(12,700);
-    WNDCLASSW cls{};
+    body=font(15,500); heading=font(32,700); digits=font(46,600); eyebrow=font(12,700);
+    WNDCLASSEXW cls{};
+    cls.cbSize=sizeof(cls);
     cls.hInstance=instance;
     cls.lpszClassName=L&quot;TR1EnemySpeed&quot;;
     cls.lpfnWndProc=events;
     cls.hCursor=LoadCursor(nullptr,IDC_ARROW);
-    if (!RegisterClassW(&amp;cls)) return 6;
+    auto icon = [&amp;](int metric) {
+        int size = GetSystemMetrics(metric);
+        return static_cast&lt;HICON&gt;(LoadImageW(instance,MAKEINTRESOURCEW(101),IMAGE_ICON,size,size,LR_SHARED));
+    };
+    cls.hIcon=icon(SM_CXICON);
+    cls.hIconSm=icon(SM_CXSMICON);
+    if (!RegisterClassExW(&amp;cls)) return 6;
     auto r=box(0,0,440,374);
     DWORD style=WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX|WS_CLIPCHILDREN;
     AdjustWindowRect(&amp;r,style,FALSE);
     window=CreateWindowW(cls.lpszClassName,L&quot;Enemy Speed&quot;,style,CW_USEDEFAULT,CW_USEDEFAULT,
                          r.right-r.left,r.bottom-r.top,nullptr,nullptr,instance,nullptr);
     if (!window) return 7;
+    themeCaption(window);
     button(Less,40,114,52,52,L&quot;−&quot;);
     button(More,348,114,52,52,L&quot;+&quot;);
     hud=button(Hud,24,232,392,32,L&quot;In-game display&quot;);
@@ -890,7 +920,8 @@ set &quot;DIGEST=&quot;
 for /f %%I in (&#x27;powershell.exe -NoProfile -NonInteractive -Command &quot;[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes(&#x27;EnemySpeed.dll&#x27;))).Replace(&#x27;-&#x27;,&#x27;&#x27;)&quot;&#x27;) do set &quot;DIGEST=%%I&quot;
 if not defined DIGEST goto fail
 echo #define DLL_HASH L&quot;%DIGEST%&quot;&gt;dll_digest.h
-cl %FLAGS% /I. &quot;%~dp0launcher.cpp&quot; /Fe:EnemySpeed.exe %LINKFLAGS% /SUBSYSTEM:WINDOWS shell32.lib gdi32.lib || goto fail
+rc /nologo /i &quot;%~dp0.&quot; /fo EnemySpeed.res &quot;%~dp0EnemySpeed.rc&quot; || goto fail
+cl %FLAGS% /I. &quot;%~dp0launcher.cpp&quot; EnemySpeed.res /Fe:EnemySpeed.exe %LINKFLAGS% /SUBSYSTEM:WINDOWS shell32.lib gdi32.lib || goto fail
 start &quot;&quot; /wait EnemySpeed.exe --self-test
 if errorlevel 1 goto fail
 echo Offline checks passed.
@@ -899,5 +930,6 @@ exit /b 0
 :fail
 popd
 exit /b 1
+</code></pre></details><details><summary>EnemySpeed.rc</summary><pre><code>101 ICON &quot;EnemySpeed.ico&quot;
 </code></pre></details></section></main>
 <footer class="wrap"><span>Tomb Raider Glitch Lab · 2026</span><span>Each guide distinguishes verified results from pending work.</span></footer></body></html>
