@@ -811,6 +811,22 @@
           "sha256": "319dca1b72f8438698c7b4d8ad1232da73ed42da349ee37c120a5546f8ed6593"
         }
       ]
+    },
+    {
+      "source_commit": "fb4b79cbe78778aa7b8d6563a97fa4d82d631c55",
+      "scope": "Document the Challenge Mode placement mismatch and 0.1x workaround with a reviewed Lost Valley comparison. Downloads unchanged.",
+      "files": [
+        {
+          "path": "docs/mods/enemy-speed/atlantean-before-after.jpg",
+          "bytes": 117248,
+          "sha256": "ef86a4e01cc4918f64e6b35090d6fb7d928bd44c34a9c49b4608d00c72a01ad7"
+        },
+        {
+          "path": "docs/mods/index.html",
+          "bytes": 7846,
+          "sha256": "6dddc5cc8eb32a04370ba243821c559abd9c3bd6e40e56cc6c54d738bb2d68ec"
+        }
+      ]
     }
   ]
 }

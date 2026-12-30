@@ -35,6 +35,7 @@
   <p>Try 0.0× to freeze active enemies, 1.0× for normal play or 1.5× for a faster fight.
   Contact and existing projectiles can still cause damage. Combat checks and a time limit
   on extra steps can reduce the effective speed at high settings.</p>
+  <p><a href="#challenge-mode-visibility">Challenge Mode enemies disappearing at 0.0×? See the workaround.</a></p>
   <p>Keep the launcher open. It remembers your choice across loads and restarts.
   Choose <strong>Disable mod</strong> or close the launcher to return to normal speed.
   Exit the game before deleting the folder.</p>
@@ -44,6 +45,31 @@
   in memory and draws the optional display. No game files are modified. If the launcher stops
   responding, the one-second heartbeat expires. The DLL restores its callbacks on the next
   game frame and stays loaded until the game exits.</p></details>
+</section>
+<section id="challenge-mode-visibility" aria-labelledby="visibility-title">
+  <p class="eyebrow">Challenge Mode · Known issue</p>
+  <h2 id="visibility-title">Enemies can disappear at 0.0×</h2>
+  <p>In Lost Valley, an extra enemy can disappear from view while it is still active.
+  The game’s Challenge Mode data places that enemy in one room but lists it in another.
+  Freezing enemies before their first update can leave the mismatch in place.</p>
+  <p class="controls"><strong>Workaround</strong> · From 0.0×, tap <kbd>+</kbd> once to reach
+  <strong>0.1×</strong>. Wait for the enemy to reappear, then tap <kbd>−</kbd> once to return
+  to <strong>0.0×</strong>. Keep your distance while doing this. Other enemies can move too.</p>
+  <figure style="margin:1.5rem 0">
+    <a href="enemy-speed/atlantean-before-after.jpg">
+      <img src="enemy-speed/atlantean-before-after.jpg" width="1164" height="300" loading="lazy"
+           style="display:block;width:100%;height:auto"
+           alt="The same view of the T. rex before and after the workaround. A red Atlantean appears to its right in the second image.">
+    </a>
+    <figcaption>Both images show 0.0× in the 0.1.1 beta test. The Atlantean reappeared
+    after one update (right). Lara, the camera and the Atlantean stayed in the same positions.</figcaption>
+  </figure>
+  <details><summary>What we measured in Lost Valley</summary>
+    <p>In a separate test with Enemy Speed 0.1.1 beta on Steam build 25209630, the game
+    initially listed the Atlantean in room 51. After about a third of a second at 0.1×,
+    the game moved its entry to room 60, which contains its coordinates. The Atlantean
+    became visible and stayed visible when we froze enemies again.</p>
+  </details>
 </section>
 <section id="checks">
   <h2>Check your download</h2>
