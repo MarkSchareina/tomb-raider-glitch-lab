@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Tomb Raider I Remastered · 0.1.3 beta · Windows x64 · Steam build 25209630"><title>Enemy Speed · Tomb Raider Glitch Lab</title><link rel="stylesheet" href="../../assets/site.css"></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="wrap"><a class="brand" href="../../index.html">TOMB RAIDER <span>GLITCH LAB</span></a><nav aria-label="Main navigation"><a href="../../index.html">Home</a> · <a href="../../research/index.html">All cases</a> · <a href="../../glitches/index.html">Glitches</a> · <a href="../../games/index.html">Games</a> · <a href="../../technical/index.html">Technical</a> · <a href="../index.html">Mods</a></nav></header>
+<body><a class="skip" href="#content">Skip to content</a><header class="wrap"><a class="brand" href="../../index.html">TOMB RAIDER <span>GLITCH LAB</span></a><nav aria-label="Main navigation"><a href="../../index.html">Home</a> · <a href="../../research/index.html">All cases</a> · <a href="../../glitches/index.html">Glitches</a> · <a href="../../games/index.html">Games</a> · <a href="../../technical/index.html">Technical</a> · <span aria-current="page">Mods</span></nav></header>
 <main id="content" class="wrap"><section class="compact-hero"><p class="eyebrow">Remastered · Reproduce & understand</p><h1>Enemy Speed</h1><p class="lead">Tomb Raider I Remastered · 0.1.3 beta · Windows x64 · Steam build 25209630</p></section>
 <section id="start">
-  <p>Freeze a charging enemy, choose its next speed and resume the fight.
+  <p>Slow down a charging enemy, freeze it in place or speed up the fight.
+  Enemy Speed also works with enemies added by Challenge Mode.
   Lara and traps keep moving at their usual speed. Contact and projectiles can still hurt Lara.</p>
   <p><a class="button" download href="EnemySpeed-0.1.3-beta-win64.zip">Download for Windows · 200 KiB</a></p>
-  <p>Unsigned beta · <a href="../index.html#checks">Check your download</a> ·
-  <a href="#controls">Controls</a> · <a href="#help">Troubleshooting</a> · <a href="#source">Source code</a></p>
+  <p class="note">Unsigned beta · No installer or extra runtime required · <a href="#checks">Check your download</a></p>
+  <nav aria-label="On this page" class="controls">
+    <a href="#demo">Video</a> · <a href="#launcher">Setup</a> · <a href="#controls">Controls</a> ·
+    <a href="#known-issues">Known Issues</a> · <a href="#help">Troubleshooting</a> ·
+    <a href="#source">Source code</a>
+  </nav>
 </section>
 <section id="demo" class="guide-video">
   <h2>What happens at 3.0×?</h2>
@@ -62,15 +67,42 @@
   The launcher remembers the current speed, freeze state, resume speed and display setting
   in <code>EnemySpeed.ini</code> across loads and restarts.</p>
 </section>
+<section id="known-issues" aria-labelledby="issues-title">
+  <h2 id="issues-title">Known Issues</h2>
+  <article id="challenge-mode-visibility" aria-labelledby="visibility-title">
+    <p class="eyebrow">Challenge Mode · Lost Valley</p>
+    <h3 id="visibility-title">The Atlantean can disappear at 0.0×</h3>
+    <p>In Lost Valley, an extra Atlantean can disappear from view while Lara can still target it.
+    The game’s Challenge Mode placement data assigns it to a different room from the one
+    containing its coordinates. At 0.0×, the enemy can stay in the wrong room until its next update.</p>
+    <figure style="margin:1.5rem 0">
+      <button type="button" class="step-image intro-image" data-step-image data-caption="Lost Valley · The Atlantean before and after one update" aria-label="Enlarge Lost Valley · The Atlantean before and after one update" aria-haspopup="dialog" aria-controls="step-image-dialog"><img src="atlantean-before-after.jpg" width="1164" height="300" loading="lazy" alt="The same view of the T. rex before and after the workaround. A red Atlantean appears to its right in the second image."><span>View image ↗</span></button>
+      <figcaption class="note">Both views show 0.0×. After one update, the Atlantean is visible
+      to the right of the T. rex. Lara, the camera and the Atlantean stayed in the same positions.</figcaption>
+    </figure>
+    <h3>Workaround</h3>
+    <p>Let the enemies move briefly at <strong>0.1×</strong>, then freeze them again.
+    Keep your distance while they move.</p>
+    <ul class="controls">
+      <li><strong>If you used Freeze enemies or <kbd>#</kbd></strong> · Set the resume speed to
+      <strong>0.1×</strong>. Press <kbd>#</kbd> to resume. When the Atlantean appears, press <kbd>#</kbd> again.</li>
+      <li><strong>If you stepped down to 0.0× manually</strong> · Tap <kbd>+</kbd> once.
+      When the Atlantean appears, tap <kbd>−</kbd> once to return to <strong>0.0×</strong>.</li>
+    </ul>
+    <details><summary>What we measured in Lost Valley</summary>
+      <p>In a test with Enemy Speed 0.1.1 beta on Steam build 25209630, the game initially
+      listed the Atlantean in room 51. After about a third of a second at 0.1×, the game
+      moved its entry to room 60, which contains its coordinates. The Atlantean became
+      visible and stayed visible when we froze enemies again.</p>
+    </details>
+  </article>
+</section>
 <section id="help">
   <h2>Troubleshooting</h2>
   <details><summary>The launcher never shows Active</summary>
     <p>Check that you have Steam build 25209630 and a playable TR1 level with enemies.
     Choose <strong>Retry</strong>. If necessary, close both programs and restart with the
     EXE and DLL from the same ZIP. Release the keys after loading or switching windows.</p></details>
-  <details><summary>Why is an extra Challenge Mode enemy invisible?</summary>
-    <p>Some extra enemies in Lost Valley can stay assigned to the wrong room at 0.0×.
-    <a href="../index.html#challenge-mode-visibility">See the comparison and workaround</a>.</p></details>
   <details><summary>Why does a high setting feel slower than expected?</summary>
     <p>Combat and state changes can interrupt extra enemy updates. Each actor also has a
     five-millisecond budget for extra work. Very high settings can slow the game.</p></details>
@@ -78,15 +110,32 @@
     <p>Choose <strong>Disable mod</strong> or close the launcher to restore normal speed.
     Close the game too before deleting the extracted folder. To reset just the settings,
     close the launcher and remove <code>EnemySpeed.ini</code>.</p></details>
+  <details><summary>What runs on my PC?</summary>
+    <p>The launcher checks the game build and its companion DLL. It uses a temporary Windows
+    hook on the TR1 window thread to load the DLL. The DLL changes selected game callbacks
+    in memory and draws the optional display. No game files are modified. If the launcher stops
+    responding, the one-second heartbeat expires. The DLL restores its callbacks on the next
+    game frame and stays loaded until the game exits.</p></details>
+</section>
+<section id="checks">
+  <h2>Check your download</h2>
+  <p>The EXE and DLL have no publisher signature. Compare SHA-256 with a copy of the
+  digest you trust. A match checks file contents. Anyone able to replace both the download and
+  this page could also replace these values. SHA-1 is included for compatibility only.</p>
+  <p>In the download folder, run this <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">PowerShell command</a>.
+  If the result differs, do not run the files.</p>
+  <pre><code>Get-FileHash .\EnemySpeed-0.1.3-beta-win64.zip -Algorithm SHA256</code></pre>
+  <p><a download href="checksums.txt">Download all checksums</a></p>
+  <h3 style="overflow-wrap:anywhere">EnemySpeed-0.1.3-beta-win64.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">ade8e7fb7ff8f41b30dd9f3e815225644d285ae8effc660a9159c267affaa8e1</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">566b7d27046f5204e275fe632c1bb6e383b9a171</code></div><h3 style="overflow-wrap:anywhere">EnemySpeed-0.1.3-beta-source.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">75d353bedce5a07326f35f2827fe7038512be98c5fb55b87cb02df33d9914647</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">ad0eb71628a4618e1802ed007fc201b3e14dfaf2</code></div><h3 style="overflow-wrap:anywhere">EnemySpeed.exe</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">bafa6d88da15264ae7bf556b25dc717f8bbedf68c6179590aea4bc25bbbdcee9</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">089d682e88070595d63520694806bb3d1c0df5d5</code></div><h3 style="overflow-wrap:anywhere">EnemySpeed.dll</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">42800a2455351909d41887afe85cfbce453bfe9975f337fc43346838dd5c3161</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">9cd6c347e148337bb246186a015d050c484f5518</code></div>
 </section>
 <section id="source">
   <h2>Source code</h2>
-  <p><a download href="EnemySpeed-0.1.3-beta-source.zip">Download C++ source</a> ·
-  <a href="../index.html#checks">SHA-256 and SHA-1</a></p>
+  <p><a download href="EnemySpeed-0.1.3-beta-source.zip">Download C++ source · 34 KiB</a> ·
+  <a href="#checks">SHA-256 and SHA-1</a></p>
   <p>These files come directly from the source archive, which also includes
   <code>EnemySpeed.ico</code>. To build on Windows, extract the ZIP, install the Visual Studio
   x64 C++ tools and Windows SDK, then run <code>build.cmd</code>.
-  The build runs offline checks automatically.</p><details open><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.3 beta
+  The build runs offline checks automatically.</p><details><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.3 beta
 Windows 10 (1607+) or 11, x64   |   Steam build 25209630 only
 
 Unofficial, unsigned single-player mod. Use a separate save slot.

@@ -927,6 +927,34 @@
           "sha256": "1dc495abef065778593177e9efb89ab534043a8c9049a40270c53e2ddfac4904"
         }
       ]
+    },
+    {
+      "source_commit": "17b21cac1abfa5c170a6b32506845645030fd241",
+      "scope": "Consolidate downloads, setup, Known Issues, checksums and source on the Enemy Speed page. Remove the old Mods overview and link directly to the guide.",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 4405,
+          "sha256": "b6ca9d21240d4ec705a27a5940fb80670157070ff7c659891eb5426012e7e3ef"
+        },
+        {
+          "path": "docs/index.html",
+          "bytes": 30263,
+          "sha256": "c022dab3f13e0412fa1cf59d4cbbc1d21f21b45c4dca935eba556572e0568699"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 65504,
+          "sha256": "9e019cb3834e0186365742d090b0bbe317e3035af6cc372be4e900bf29190281"
+        }
+      ],
+      "removed": [
+        {
+          "path": "docs/mods/index.html",
+          "bytes": 8974,
+          "sha256": "d45029acb05c1537619f5e8d466163460d14f981b171ae843080f4974c420573"
+        }
+      ]
     }
   ]
 }
