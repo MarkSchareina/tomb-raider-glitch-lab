@@ -1,8 +1,8 @@
-SHA-256  db751ce34b46fec99efcb3086bb0611d97c5e2f838def2e4c1ee9d126b34bd41  TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip
-SHA-1  1a8a57a6b0d3fed9ed6f4a553393d07a25f2c161  TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip
-SHA-256  fc98d4df70b9468570799739df0420cc05dd6e996e1dab333a6e6d49919f1a87  TR1R-mod-EnemySpeed-0.1.6-beta-source.zip
-SHA-1  32d5a23c9019f687fdd12c4abe3ea039f8f2acb0  TR1R-mod-EnemySpeed-0.1.6-beta-source.zip
-SHA-256  a6ec184c62b3254634a178bf58142c4fbcef8a3a50b1efc98ec02ea0e41c7b5c  bin/TR1R-mod-EnemySpeed.exe
-SHA-1  d44ae74ae34f7f6f32d06ce8f5ccb3641ef60397  bin/TR1R-mod-EnemySpeed.exe
-SHA-256  fab01f9cb3a2b5c4e623aeeb3bbd93cb948a88da79cada7fae68d411310d7603  bin/TR1R-mod-EnemySpeed.dll
-SHA-1  fe649f447fdbfd47d5e89d28344a890d1513ad20  bin/TR1R-mod-EnemySpeed.dll
+SHA-256  a069340959dee52a69588dbf62d31efbe1fa9883b89d37b10bb584577989842a  TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip
+SHA-1  02474fffa90b7a879bb17784e7292c5942bef947  TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip
+SHA-256  86290a4f9a11dc9359536060704622fd21e33e5072da00b12d61ee28f5215a17  TR1R-mod-EnemySpeed-0.1.6-beta-source.zip
+SHA-1  38cd0fc4248ab7374d259ebb9f013abbdb966b7c  TR1R-mod-EnemySpeed-0.1.6-beta-source.zip
+SHA-256  a6ec184c62b3254634a178bf58142c4fbcef8a3a50b1efc98ec02ea0e41c7b5c  TR1R-mod-EnemySpeed-0.1.6-beta/TR1R-mod-EnemySpeed.exe
+SHA-1  d44ae74ae34f7f6f32d06ce8f5ccb3641ef60397  TR1R-mod-EnemySpeed-0.1.6-beta/TR1R-mod-EnemySpeed.exe
+SHA-256  fab01f9cb3a2b5c4e623aeeb3bbd93cb948a88da79cada7fae68d411310d7603  TR1R-mod-EnemySpeed-0.1.6-beta/TR1R-mod-EnemySpeed.dll
+SHA-1  fe649f447fdbfd47d5e89d28344a890d1513ad20  TR1R-mod-EnemySpeed-0.1.6-beta/TR1R-mod-EnemySpeed.dll

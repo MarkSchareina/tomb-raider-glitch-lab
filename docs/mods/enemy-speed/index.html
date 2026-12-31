@@ -9,7 +9,7 @@
     <p>Slow down a charging enemy, freeze it in place or speed up the fight.
     Enemy Speed works with regular enemies and those added by Challenge Mode.</p>
     <p>Lara and traps keep moving at their usual speed. Contact and projectiles can still hurt Lara.</p>
-    <p><a class="button" download="TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip" href="TR1R-mod-EnemySpeed-win64.zip">Download for Windows · 213 KiB</a></p>
+    <p><a id="download" class="button" download href="TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip">Download for Windows · 213 KiB</a></p>
     <p class="note">Windows 10 (1607+) or 11 · Portable ZIP · Unsigned beta<br>
     <a href="#checks">Check your download</a> · <a href="#source">Source code</a></p>
     <nav aria-label="On this page" class="controls">
@@ -19,12 +19,13 @@
   </div>
   <div id="demo" class="guide-video">
     <video controls playsinline preload="none" poster="lost-valley.jpg" width="1280" height="720"
-           aria-label="Enemy Speed demonstration in Lost Valley" aria-describedby="demo-description">
+           aria-label="Barney the T. rex in Lost Valley" aria-describedby="demo-description">
       <source src="lost-valley.mp4" type="video/mp4">
       <a href="lost-valley.mp4">Watch the Lost Valley clip</a>
     </video>
-    <p class="note" id="demo-description">Lost Valley · 24 seconds · Lara runs past a frozen T. rex.
-    The chase begins when the player resumes at 3.0×. The clip plays at the original recording speed.</p>
+    <p class="note" id="demo-description">Lost Valley · 24 seconds · Lara runs past Barney the T. rex
+    while he’s frozen. When the player resumes at 3.0×, Barney gives chase.
+    The clip plays at the original recording speed.</p>
   </div>
 </section>
 <section id="launcher">
@@ -33,17 +34,17 @@
     <div>
       <ol>
         <li>Close the game and any previous launcher. Extract the entire ZIP to a writable folder
-        outside the game directory. Keep the EXE and DLL together in <code>bin</code>.</li>
-        <li>Run <code>bin\TR1R-mod-EnemySpeed.exe</code> and choose <strong>Launch on Steam</strong>.
+        outside the game directory. Open <code>TR1R-mod-EnemySpeed-0.1.6-beta</code> and keep its EXE and DLL together.</li>
+        <li>Run <code>TR1R-mod-EnemySpeed.exe</code> and choose <strong>Launch on Steam</strong>.
         Select Tomb Raider I and load a level with enemies. Use a separate save slot.</li>
         <li>Wait for <strong>MOD ACTIVE</strong>. Leave the launcher open and switch to the game.</li>
       </ol>
-      <p>To recreate the chase, choose <strong>Freeze</strong>, set the speed to 3.0× with
+      <p>To recreate the chase with Barney, choose <strong>Freeze</strong>, set the speed to 3.0× with
       <kbd>−</kbd> or <kbd>+</kbd>, then choose <strong>Resume</strong>.</p>
       <p>Choose <strong>Disable mod</strong> or close the launcher to restore normal speed.</p>
       <details><summary>Upgrading from an earlier version</summary>
-        <p>To keep your settings, copy your old <code>EnemySpeed.ini</code> into the new
-        <code>bin</code> folder before the first launch. Use the EXE and DLL from the same ZIP.</p>
+        <p>To keep your settings, copy your old <code>EnemySpeed.ini</code> next to the new
+        EXE before the first launch. Use the EXE and DLL from the same ZIP.</p>
       </details>
     </div>
     <figure>
@@ -102,9 +103,9 @@
     The game’s Challenge Mode placement data assigns it to a different room from the one
     containing its coordinates. At 0.0×, the enemy can stay in the wrong room until its next update.</p>
     <figure style="margin:1.5rem 0">
-      <button type="button" class="step-image intro-image" data-step-image data-caption="Lost Valley · The Atlantean before and after one update" aria-label="Enlarge Lost Valley · The Atlantean before and after one update" aria-haspopup="dialog" aria-controls="step-image-dialog"><img src="atlantean-before-after.jpg" width="1164" height="300" loading="lazy" alt="The same view of the T. rex before and after the workaround. A red Atlantean appears to its right in the second image."><span>View image ↗</span></button>
+      <button type="button" class="step-image intro-image" data-step-image data-caption="Lost Valley · The Atlantean before and after one update" aria-label="Enlarge Lost Valley · The Atlantean before and after one update" aria-haspopup="dialog" aria-controls="step-image-dialog"><img src="atlantean-before-after.jpg" width="1164" height="300" loading="lazy" alt="The same view of Barney the T. rex before and after the workaround. A red Atlantean appears to his right in the second image."><span>View image ↗</span></button>
       <figcaption class="note">Both views show 0.0×. After one update, the Atlantean is visible
-      to the right of the T. rex. Lara, the camera and the Atlantean stayed in the same positions.</figcaption>
+      to the right of Barney. Lara, the camera and the Atlantean stayed in the same positions.</figcaption>
     </figure>
     <h3>Workaround</h3>
     <p>Let the enemies move briefly at <strong>0.1×</strong>, then freeze them again.
@@ -152,15 +153,15 @@
   If the result differs, do not run the files.</p>
   <pre><code>Get-FileHash .\TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip -Algorithm SHA256</code></pre>
   <p><a download href="checksums.txt">Download all checksums</a></p>
-  <h3 style="overflow-wrap:anywhere">TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">db751ce34b46fec99efcb3086bb0611d97c5e2f838def2e4c1ee9d126b34bd41</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">1a8a57a6b0d3fed9ed6f4a553393d07a25f2c161</code></div><h3 style="overflow-wrap:anywhere">TR1R-mod-EnemySpeed-0.1.6-beta-source.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">fc98d4df70b9468570799739df0420cc05dd6e996e1dab333a6e6d49919f1a87</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">32d5a23c9019f687fdd12c4abe3ea039f8f2acb0</code></div><h3 style="overflow-wrap:anywhere">bin/TR1R-mod-EnemySpeed.exe</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">a6ec184c62b3254634a178bf58142c4fbcef8a3a50b1efc98ec02ea0e41c7b5c</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">d44ae74ae34f7f6f32d06ce8f5ccb3641ef60397</code></div><h3 style="overflow-wrap:anywhere">bin/TR1R-mod-EnemySpeed.dll</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">fab01f9cb3a2b5c4e623aeeb3bbd93cb948a88da79cada7fae68d411310d7603</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">fe649f447fdbfd47d5e89d28344a890d1513ad20</code></div>
+  <h3 style="overflow-wrap:anywhere">TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">a069340959dee52a69588dbf62d31efbe1fa9883b89d37b10bb584577989842a</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">02474fffa90b7a879bb17784e7292c5942bef947</code></div><h3 style="overflow-wrap:anywhere">TR1R-mod-EnemySpeed-0.1.6-beta-source.zip</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">86290a4f9a11dc9359536060704622fd21e33e5072da00b12d61ee28f5215a17</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">38cd0fc4248ab7374d259ebb9f013abbdb966b7c</code></div><h3 style="overflow-wrap:anywhere">TR1R-mod-EnemySpeed-0.1.6-beta/TR1R-mod-EnemySpeed.exe</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">a6ec184c62b3254634a178bf58142c4fbcef8a3a50b1efc98ec02ea0e41c7b5c</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">d44ae74ae34f7f6f32d06ce8f5ccb3641ef60397</code></div><h3 style="overflow-wrap:anywhere">TR1R-mod-EnemySpeed-0.1.6-beta/TR1R-mod-EnemySpeed.dll</h3><div><strong>SHA-256</strong> <code style="overflow-wrap:anywhere">fab01f9cb3a2b5c4e623aeeb3bbd93cb948a88da79cada7fae68d411310d7603</code></div><div><strong>SHA-1</strong> <code style="overflow-wrap:anywhere">fe649f447fdbfd47d5e89d28344a890d1513ad20</code></div>
 </details>
 <details id="source">
   <summary>Source code</summary>
-  <p><a download="TR1R-mod-EnemySpeed-0.1.6-beta-source.zip" href="TR1R-mod-EnemySpeed-source.zip">Download C++ source · 36 KiB</a> ·
+  <p><a download href="TR1R-mod-EnemySpeed-0.1.6-beta-source.zip">Download C++ source · 37 KiB</a> ·
   <a href="#checks">SHA-256 and SHA-1</a></p>
   <p>These files come directly from the source archive, which also includes
   <code>EnemySpeed.ico</code> and <code>Temple.bmp</code>. To build on Windows, extract the ZIP, install the Visual Studio
-  x64 C++ tools and Windows SDK, then run <code>build.cmd</code>.
+  x64 C++ tools and Windows SDK, then run <code>build.cmd</code> inside <code>TR1R-mod-EnemySpeed-0.1.6-beta-source</code>.
   The build runs offline checks automatically.</p><details><summary>README.txt</summary><pre><code>ENEMY SPEED   /   Tomb Raider I Remastered   /   0.1.6 beta
 Windows 10 (1607+) or 11, x64   |   Steam build 25209630 only
 
@@ -171,9 +172,9 @@ triggers. Close the game and the old launcher before switching versions.
 GET STARTED
 1. Compare the ZIP&#x27;s SHA-256 with a digest you trust before opening it.
 2. Extract everything into a writable folder outside the game directory.
-   Keep TR1R-mod-EnemySpeed.exe and TR1R-mod-EnemySpeed.dll together
-   in bin. No installation, administrator rights or extra runtime required.
-3. Run bin\TR1R-mod-EnemySpeed.exe. Use Launch on Steam or open the game.
+   Open the TR1R-mod-EnemySpeed-0.1.6-beta folder. Keep the EXE and DLL
+   together. No installation, administrator rights or extra runtime required.
+3. Run TR1R-mod-EnemySpeed.exe. Use Launch on Steam or open the game.
    Select Tomb Raider I and load a level with enemies. Wait for MOD ACTIVE.
 4. Keep the launcher running. Use the controls below with the game in
    focus. Release the keys after switching windows or loading a level.
@@ -221,8 +222,8 @@ High values can slow the game or cause unexpected behavior.
 The English HUD appears automatically for 1.8 seconds on changes.
 The launcher remembers speed, freeze state, resume speed and keyboard
 bindings in EnemySpeed.ini beside the EXE. Earlier HUD preferences are
-ignored. To keep earlier settings, copy your existing EnemySpeed.ini to
-bin before the first launch. Remove the INI with the launcher closed to
+ignored. To keep earlier settings, copy your existing EnemySpeed.ini next
+to the EXE before the first launch. Remove the INI with the launcher closed to
 reset to defaults.
 There is no session timer. The launcher renews a one-second heartbeat.
 On a detected load the mod waits for valid game data and keeps the speed.
@@ -256,8 +257,8 @@ No game files, account data or telemetry are sent by the mod.
 
 BUILD FROM THE SOURCE ZIP
 Use Visual Studio C++ x64 build tools with a Windows SDK and Windows
-PowerShell. Run build.cmd in the extracted source folder. The output is
-in build\bin. An optional first argument replaces the build directory.
+PowerShell. Run build.cmd inside TR1R-mod-EnemySpeed-0.1.6-beta-source.
+The output is in build\bin. The first argument can override the build folder.
 The release uses MSVC 14.52.37025, C++20, /MT and /Brepro. Different tools
 can change the output hashes. The build embeds the DLL digest in the EXE.
 It starts bin\TR1R-mod-EnemySpeed.exe --self-test, which runs offline and exits
@@ -1722,7 +1723,7 @@ $docs = @(&#x27;README.txt&#x27;, &#x27;LICENSES.txt&#x27;)
 $sources = @(&#x27;launcher.cpp&#x27;, &#x27;enemy.cpp&#x27;, &#x27;common.h&#x27;, &#x27;hud.h&#x27;, &#x27;EnemySpeed.rc&#x27;,
              &#x27;EnemySpeed.ico&#x27;, &#x27;Temple.bmp&#x27;, &#x27;build.cmd&#x27;, &#x27;package.ps1&#x27;)
 
-function Write-EnemySpeedArchive([string]$FileName, [string[]]$Entries) {
+function Write-EnemySpeedArchive([string]$FileName, [string]$Folder, [string[]]$Entries) {
     $path = Join-Path $out $FileName
     $stream = [IO.File]::Create($path)
     try {
@@ -1731,17 +1732,19 @@ function Write-EnemySpeedArchive([string]$FileName, [string[]]$Entries) {
             foreach ($entry in $Entries) {
                 $root = if ($entry -in $binaries) { $out } else { $PSScriptRoot }
                 $file = Join-Path $root $entry
-                [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file, $entry)
+                $archivePath = &quot;$Folder/$([IO.Path]::GetFileName($entry))&quot;
+                [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file, $archivePath)
             }
         } finally { $zip.Dispose() }
     } finally { $stream.Dispose() }
 }
 
-Write-EnemySpeedArchive &quot;$release-win64.zip&quot; ($binaries + $docs)
-Write-EnemySpeedArchive &quot;$release-source.zip&quot; ($sources + $docs)
+Write-EnemySpeedArchive &quot;$release-win64.zip&quot; $release ($binaries + $docs)
+Write-EnemySpeedArchive &quot;$release-source.zip&quot; &quot;$release-source&quot; ($sources + $docs)
 $checksums = foreach ($entry in (@(&quot;$release-win64.zip&quot;, &quot;$release-source.zip&quot;) + $binaries)) {
     $digest = Get-FileHash -LiteralPath (Join-Path $out $entry) -Algorithm SHA256
-    &quot;$($digest.Hash.ToLowerInvariant())  $entry&quot;
+    $path = if ($entry -in $binaries) { &quot;$release/$([IO.Path]::GetFileName($entry))&quot; } else { $entry }
+    &quot;$($digest.Hash.ToLowerInvariant())  $path&quot;
 }
 Set-Content -LiteralPath (Join-Path $out &#x27;checksums.txt&#x27;) -Value $checksums -Encoding Ascii
 $checksums

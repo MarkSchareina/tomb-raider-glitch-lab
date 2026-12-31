@@ -1049,6 +1049,44 @@
           "sha256": "c3d1d116f1e5886e7d7ceb0d13d3a979867c7152f086f236aa3f7aa177dadda7"
         }
       ]
+    },
+    {
+      "source_commit": "75e595dc87161af733f8e55c11a5c54a6f18b138",
+      "scope": "Use versioned Enemy Speed ZIPs with one named folder each, update checksums and instructions, and introduce Barney the T. rex.",
+      "files": [
+        {
+          "path": "docs/mods/enemy-speed/TR1R-mod-EnemySpeed-0.1.6-beta-source.zip",
+          "bytes": 37713,
+          "sha256": "86290a4f9a11dc9359536060704622fd21e33e5072da00b12d61ee28f5215a17"
+        },
+        {
+          "path": "docs/mods/enemy-speed/TR1R-mod-EnemySpeed-0.1.6-beta-win64.zip",
+          "bytes": 218434,
+          "sha256": "a069340959dee52a69588dbf62d31efbe1fa9883b89d37b10bb584577989842a"
+        },
+        {
+          "path": "docs/mods/enemy-speed/checksums.txt",
+          "bytes": 882,
+          "sha256": "bcd10989bb8376483a19de5dbf39122ede50570bb185c2953396b90c42869429"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 88370,
+          "sha256": "f8e634dd027db03b72a2e3fa999b1b98cfcf0161b1aa76223f323f89ba960915"
+        }
+      ],
+      "removed": [
+        {
+          "path": "docs/mods/enemy-speed/TR1R-mod-EnemySpeed-source.zip",
+          "bytes": 36809,
+          "sha256": "fc98d4df70b9468570799739df0420cc05dd6e996e1dab333a6e6d49919f1a87"
+        },
+        {
+          "path": "docs/mods/enemy-speed/TR1R-mod-EnemySpeed-win64.zip",
+          "bytes": 218191,
+          "sha256": "db751ce34b46fec99efcb3086bb0611d97c5e2f838def2e4c1ee9d126b34bd41"
+        }
+      ]
     }
   ]
 }
