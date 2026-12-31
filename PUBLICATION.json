@@ -911,6 +911,22 @@
           "sha256": "b5f42fd4f76c5d3d5a035fdaca38ef360169ef14ce5000493fdf16eb62d9e51d"
         }
       ]
+    },
+    {
+      "source_commit": "81b64a8cd03162876d43cd7ca48caf59871edf89",
+      "scope": "Open the launcher preview and Lost Valley comparison in the existing Glitch Lab image dialog.",
+      "files": [
+        {
+          "path": "docs/mods/index.html",
+          "bytes": 8974,
+          "sha256": "d45029acb05c1537619f5e8d466163460d14f981b171ae843080f4974c420573"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 60574,
+          "sha256": "1dc495abef065778593177e9efb89ab534043a8c9049a40270c53e2ddfac4904"
+        }
+      ]
     }
   ]
 }
