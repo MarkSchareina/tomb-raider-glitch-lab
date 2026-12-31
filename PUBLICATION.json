@@ -981,6 +981,74 @@
           "sha256": "2bac683727ea5f7e23cb47f7504da62f65e91ce99f91fa85d4d95e86b96683a9"
         }
       ]
+    },
+    {
+      "source_commit": "dda4c6f6d3c138dd21d43dd126f2bbca54f165a1",
+      "scope": "Update Enemy Speed to 0.1.6 beta with stable asset URLs, versioned download names, launcher and key binding previews, controls and checksums.",
+      "files": [
+        {
+          "path": "docs/assets/site.css",
+          "bytes": 12002,
+          "sha256": "686a6456e348d62443bfee8d2124b29e1842be4c0b4bcf9261bc23741813a605"
+        },
+        {
+          "path": "docs/mods/enemy-speed/TR1R-mod-EnemySpeed-source.zip",
+          "bytes": 36809,
+          "sha256": "fc98d4df70b9468570799739df0420cc05dd6e996e1dab333a6e6d49919f1a87"
+        },
+        {
+          "path": "docs/mods/enemy-speed/TR1R-mod-EnemySpeed-win64.zip",
+          "bytes": 218191,
+          "sha256": "db751ce34b46fec99efcb3086bb0611d97c5e2f838def2e4c1ee9d126b34bd41"
+        },
+        {
+          "path": "docs/mods/enemy-speed/checksums.txt",
+          "bytes": 774,
+          "sha256": "f39ec50db7fc815c109a3066e370a0fd8314e11e7204bf0eb9a1b6dd1877a805"
+        },
+        {
+          "path": "docs/mods/enemy-speed/enemy-speed.png",
+          "bytes": 1758,
+          "sha256": "29825ab6f5d3664a9944c32937cc5f538b99d1e5a6774401616c7cd769cc32ac"
+        },
+        {
+          "path": "docs/mods/enemy-speed/index.html",
+          "bytes": 87987,
+          "sha256": "1c3b27511f166db7e35ac2f7b1ad522febab2fc97b9bcc0381dc4039fe015cef"
+        },
+        {
+          "path": "docs/mods/enemy-speed/key-bindings.png",
+          "bytes": 30755,
+          "sha256": "458ec51bf9d74e60a07e2aa383cccdf7a3e7253d1373b9941c5095a9bee3e040"
+        },
+        {
+          "path": "docs/mods/enemy-speed/launcher.png",
+          "bytes": 28673,
+          "sha256": "746afd573caf208aa21278395ea270fdc6912878b7a384be916c27027cd56bf8"
+        },
+        {
+          "path": "docs/mods/enemy-speed/sections.js",
+          "bytes": 505,
+          "sha256": "086ceae28a0056a07f958bb46aa109a740ac91c69d4c51edf1fa875130f39b33"
+        }
+      ],
+      "removed": [
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.3-beta-source.zip",
+          "bytes": 34907,
+          "sha256": "75d353bedce5a07326f35f2827fe7038512be98c5fb55b87cb02df33d9914647"
+        },
+        {
+          "path": "docs/mods/enemy-speed/EnemySpeed-0.1.3-beta-win64.zip",
+          "bytes": 205209,
+          "sha256": "ade8e7fb7ff8f41b30dd9f3e815225644d285ae8effc660a9159c267affaa8e1"
+        },
+        {
+          "path": "docs/mods/enemy-speed/launcher-0.1.3.png",
+          "bytes": 21946,
+          "sha256": "c3d1d116f1e5886e7d7ceb0d13d3a979867c7152f086f236aa3f7aa177dadda7"
+        }
+      ]
     }
   ]
 }

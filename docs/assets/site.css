@@ -65,3 +65,19 @@ details { color: var(--muted); }
 .research-page h1{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.2;letter-spacing:-.025em;font-weight:750;margin:12px 0 20px;overflow-wrap:anywhere}
 .research-page h2{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.3;letter-spacing:-.02em;margin:30px 0 12px}
 .research-page h3{font-size:1.15rem;line-height:1.4}
+
+/* Mod releases use the guide layout and native image viewer. */
+.mod-heading{display:flex;align-items:center;gap:.3em}
+.mod-heading img{width:1em;height:1em;image-rendering:pixelated}
+.mod-release .ingredients>*{min-width:0;overflow-wrap:anywhere}
+.mod-release .guide-video{padding:0}
+.mod-release .guide-video video,.mod-release .button{margin-top:0}
+.mod-release figure{margin:0 auto;width:100%;max-width:440px}
+.mod-release .intro-image{margin:1rem 0 .5rem}
+.mod-release th,.mod-release td{padding:.55rem .3rem;text-align:center}
+.mod-release th:first-child{text-align:left}
+.mod-release kbd{display:inline-block;min-width:1.9em;line-height:1.4;text-align:center}
+.mod-reference>details[open]{padding-bottom:1rem}
+.mod-reference>details>summary{font-size:1.1rem}
+@media(max-width:760px){.mod-release .ingredients{grid-template-columns:1fr}}
+@media(max-width:400px){.mod-release table{font-size:.875rem}}
