@@ -955,6 +955,32 @@
           "sha256": "d45029acb05c1537619f5e8d466163460d14f981b171ae843080f4974c420573"
         }
       ]
+    },
+    {
+      "source_commit": "b6fbee3d387210eca33dfcf66ea8a60d8dad1f7f",
+      "scope": "Use shared gold plus and minus controls, horizontal rules and 48 px minimum targets across Glitch Lab, including the online and offline Level Inspector.",
+      "files": [
+        {
+          "path": "docs/assets/disclosures.css",
+          "bytes": 1034,
+          "sha256": "37cb857089d8d630665ae71bc39282f984dcde56aad11fd181a369d781127dea"
+        },
+        {
+          "path": "docs/assets/site.css",
+          "bytes": 11093,
+          "sha256": "0554b3d9bba2d8be102b497c39c21626c019974397eb322ca834f739d027a14a"
+        },
+        {
+          "path": "docs/tools/level-inspector/style.css",
+          "bytes": 11051,
+          "sha256": "c56b3fb33b08ac438ebe73444eb0e0c6aefc6dcecee84e494569ab2069202a22"
+        },
+        {
+          "path": "docs/tools/level-inspector/standalone.html",
+          "bytes": 2975249,
+          "sha256": "2bac683727ea5f7e23cb47f7504da62f65e91ce99f91fa85d4d95e86b96683a9"
+        }
+      ]
     }
   ]
 }

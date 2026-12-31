@@ -1,0 +1,39 @@
+/* Native disclosures shared by the site and the Level Inspector. */
+details {
+  border-block: 1px solid var(--line, var(--border));
+  min-width: 0;
+}
+details + details { border-top: 0; }
+details > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  min-height: 48px;
+  padding: 14px 36px 14px 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker { display: none; }
+@media (hover: hover) {
+  details > summary:hover { color: #e4af61; }
+}
+details > summary:focus-visible {
+  outline: 2px solid #e4af61;
+  outline-offset: -2px;
+}
+/* Keep the sign decorative. The browser announces the expanded state. */
+details > summary::after,
+details:not([open]) > summary::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 14px;
+  border-top: 2px solid #e4af61;
+  margin-top: -1px;
+}
+details:not([open]) > summary::before { transform: rotate(90deg); }
+details > summary + p { margin-top: 0; }
